@@ -40,7 +40,7 @@ SPIKE = 2  # トゲ
 player = {
     "x": PLAYER_SCREEN_X,  # コースの上でのx座標
     "y": START_Y,  # y座標
-    "vy": 0,  # 縦の速さ（マイナスで上、プラスで下）
+    "speed_y": 0,  # 縦の速さ（マイナスで上、プラスで下）
     "on_ground": True,  # 地面に乗っているか
 }
 
@@ -104,7 +104,7 @@ def ground_top(px, py):
 # ==================================================
 def start_play():
     """プレイを始める（タイトル画面やゲームオーバー画面でタップしたとき）"""
-    # ★穴埋め⑥【day1 辞書型】キャラの "x"・"y"・"vy" を、スタートのときの値に戻そう
+    # ★穴埋め⑥【day1 辞書型】キャラの "x"・"y"・"speed_y" を、スタートのときの値に戻そう
     #   いま　：やり直すと、ミスした場所から始まる（壁の中だと、すぐまたミスになる）
     #   書くと：スタート地点からやり直せる
     #   ヒント：上の player = { ... } で、最初にどんな値を入れていたかを見てみよう
@@ -143,7 +143,7 @@ def update_play():
 
     # ★穴埋め②【day2 if / and】【day3 ジャンプ】
     #   地面に乗っていて（player["on_ground"]）、しかもタップされたら（tapped()）、
-    #   縦の速さ player["vy"] を -JUMP_POWER にしよう（マイナスは上向き）
+    #   縦の速さ player["speed_y"] を -JUMP_POWER にしよう（マイナスは上向き）
     #   いま　：タップしても何も起きない
     #   書くと：ジャンプする……けど、上に飛んでいったまま戻ってこない
     # ↓↓↓ ここに書く（穴埋め②）↓↓↓
@@ -156,7 +156,7 @@ def update_play():
         # 【新しく出てくる】return だけを書くと、そこで関数を終わりにする
         return
 
-    # ★穴埋め③【day3 ジャンプ】縦の速さ player["vy"] に GRAVITY を足そう（重力）
+    # ★穴埋め③【day3 ジャンプ】縦の速さ player["speed_y"] に GRAVITY を足そう（重力）
     #   いま　：ジャンプすると、上に飛んでいったまま戻ってこない
     #   書くと：だんだん落ちる速さが増えて、山なりに跳んで着地する
     #   ヒント：day3 の「ジャンプの速さを1ずつ減らす」と同じ考え方
@@ -164,22 +164,22 @@ def update_play():
 
     # ↑↑↑ ここまで ↑↑↑
     # 【新しく出てくる】min() は小さい方の値を返す。落ちる速さが MAX_FALL を超えないようにしている
-    player["vy"] = min(player["vy"], MAX_FALL)
-    player["y"] = player["y"] + player["vy"]
+    player["speed_y"] = min(player["speed_y"], MAX_FALL)
+    player["y"] = player["y"] + player["speed_y"]
     y = player["y"]
 
     # 上がっている途中に、頭を地面ブロックにぶつけたらミス（完成済み）
-    if player["vy"] < 0 and (part_at(x + 2, y) == GROUND or part_at(x + 13, y) == GROUND):
+    if player["speed_y"] < 0 and (part_at(x + 2, y) == GROUND or part_at(x + 13, y) == GROUND):
         miss()
         return
 
     # 落ちているときに足元が地面なら、地面の上に乗る（完成済み）
     player["on_ground"] = False
-    if player["vy"] >= 0:
+    if player["speed_y"] >= 0:
         for foot_x in [x + 2, x + 13]:
             if part_at(foot_x, y + 16) == GROUND:
                 player["y"] = ground_top(foot_x, y + 16) - 16
-                player["vy"] = 0
+                player["speed_y"] = 0
                 player["on_ground"] = True
                 # 【新しく出てくる】break は for のくりかえしを途中でやめる
                 break

@@ -41,7 +41,7 @@ COIN = 4  # コイン（取ると1枚増える）
 player = {
     "x": PLAYER_SCREEN_X,  # コースの上でのx座標
     "y": START_Y,  # y座標
-    "vy": 0,  # 縦の速さ（マイナスで上、プラスで下）
+    "speed_y": 0,  # 縦の速さ（マイナスで上、プラスで下）
     "on_ground": True,  # 地面に乗っているか
     "angle": 0,  # 回転の角度
 }
@@ -131,7 +131,7 @@ def start_play():
 
     player["x"] = PLAYER_SCREEN_X  # 画面の左端がコースの左端になる位置から始める
     player["y"] = START_Y
-    player["vy"] = 0
+    player["speed_y"] = 0
     player["on_ground"] = True
     player["angle"] = 0
 
@@ -175,7 +175,7 @@ def update_play():
 
     # ジャンプ（地面にいるときだけ）
     if player["on_ground"] and tapped():
-        player["vy"] = -JUMP_POWER
+        player["speed_y"] = -JUMP_POWER
         player["on_ground"] = False
         pyxel.play(1, "T240 @1 V50 O5 L32 C G")
 
@@ -189,22 +189,22 @@ def update_play():
         return
 
     # 縦に動く（重力でだんだん下向きの速さが増える）
-    player["vy"] = min(player["vy"] + GRAVITY, MAX_FALL)
-    player["y"] = player["y"] + player["vy"]
+    player["speed_y"] = min(player["speed_y"] + GRAVITY, MAX_FALL)
+    player["y"] = player["y"] + player["speed_y"]
     y = player["y"]
 
     # 上がっている途中に、頭を地面ブロックにぶつけたらミス
-    if player["vy"] < 0 and (part_at(x + 2, y) == GROUND or part_at(x + 13, y) == GROUND):
+    if player["speed_y"] < 0 and (part_at(x + 2, y) == GROUND or part_at(x + 13, y) == GROUND):
         miss()
         return
 
     # 落ちているときに足元が地面なら、地面の上に乗る
     player["on_ground"] = False
-    if player["vy"] >= 0:
+    if player["speed_y"] >= 0:
         for foot_x in [x + 2, x + 13]:
             if part_at(foot_x, y + 16) == GROUND:
                 player["y"] = ground_top(foot_x, y + 16) - 16
-                player["vy"] = 0
+                player["speed_y"] = 0
                 player["on_ground"] = True
                 break
     y = player["y"]
@@ -227,8 +227,8 @@ def update_play():
             return
 
     # ジャンプ台を踏んだら大ジャンプ
-    if player["vy"] >= 0 and (part_at(x + 8, y + 15) == PAD or part_at(x + 8, y + 16) == PAD):
-        player["vy"] = -PAD_POWER
+    if player["speed_y"] >= 0 and (part_at(x + 8, y + 15) == PAD or part_at(x + 8, y + 16) == PAD):
+        player["speed_y"] = -PAD_POWER
         player["on_ground"] = False
         pyxel.play(1, "T240 @1 V60 O4 L32 C E G >C")
 

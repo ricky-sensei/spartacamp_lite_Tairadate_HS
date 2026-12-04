@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>day4 ゲームを作ろう① 走る・跳ぶ・ミスる</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+</head>
+
+<body for="html-export" data-header-base-path="../">
+    <div id="pagetop"></div>
+    <div class="crossnote markdown-preview">
+
+        <!-- TODO 画像（top）：完成したゲームのプレイ画面 -->
+        <h1 id="maintitle">day4 ゲームを作ろう① 走る・跳ぶ・ミスる</h1>
+        <p>いよいよ今日からゲーム制作！day4とday5の2日間で、キャラが勝手に右へ走っていって、タップでジャンプしながら壁やトゲをよけていく「ランゲーム」を作るよ。ジオメトリーダッシュみたいなやつ、って言ったらピンとくる人もいるかも。</p>
+        <p>ゼロから全部書くと2日じゃとても終わらないので、今回は コードの <strong>穴</strong> を埋めていく形で作っていくよ。穴に入るのは、day1〜day3で勉強した書き方だけ。「あのとき習ったやつ、ゲームだとこう使うのか！」っていうのを体験してみよう。</p>
+        <h1 id="今日作るもの">今日作るもの</h1>
+        <p>今日のゴールはこんな感じ。</p>
+        <ul>
+        <li>キャラが自動で右に走っていく</li>
+        <li>タップ（またはスペースキー）でジャンプする</li>
+        <li>壁やトゲにぶつかったらゲームオーバー</li>
+        <li>ゲームオーバーのあと、タップでスタート地点からやり直せる</li>
+        </ul>
+        <!-- TODO 画像（big）：タイトル画面・プレイ中・ゲームオーバー画面を並べたもの -->
+        <p>音楽やクリア画面、回転ジャンプなんかはday5で付け足していくので、今日は「とりあえず遊べる」ところまでいこう！</p>
+        <h1 id="準備しよう">準備しよう</h1>
+        <p>配られた2つのファイルを、同じフォルダに入れよう。</p>
+        <table>
+        <tr>
+        <td>day4_start.py</td>
+        <td>今日書き込んでいくゲームのコード（穴あき）</td>
+        </tr>
+        <tr>
+        <td>character.pyxres</td>
+        <td>キャラの絵とコースが入ったファイル</td>
+        </tr>
+        </table>
+        <!-- TODO 配布方法（どこからダウンロードするか）を書く -->
+        <p><code>character.pyxres</code> が同じフォルダにないと、ゲームが起動しないので注意！</p>
+        <p>準備ができたら、何も書かずにそのまま <code>day4_start.py</code> を実行してみよう。タイトル画面が出て、スペースキーを押すとプレイ画面になるはず。</p>
+        <p>……でも、キャラが全然動かない。ゲームの「動き」の部分が、まだ穴になっているからだね。</p>
+        <h1 id="コードの全体を見てみよう">コードの全体を見てみよう</h1>
+        <p>いきなり穴埋めに入る前に、どんなコードになっているかをざっくり見ておこう。上から順番に、こんなパーツに分かれているよ。</p>
+        <h2 id="ゲームの設定">ゲームの設定</h2>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>SPEED = 3  # キャラが1回のupdateで右に進む量
+JUMP_POWER = 11  # ジャンプの強さ
+GRAVITY = 1  # 1回のupdateで落ちる速さが増える量
+</code></pre>
+        <p>ゲームの遊び心地を決める数字が、変数にまとめて入っているよ。名前が全部大文字になっているのは、「ゲームの途中で変えない数字ですよ」っていう目印。プログラマーの間のお約束みたいなものだね。</p>
+        <h2 id="キャラとゲームの情報">キャラとゲームの情報</h2>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>player = {
+    &quot;x&quot;: PLAYER_SCREEN_X,  # コースの上でのx座標
+    &quot;y&quot;: START_Y,  # y座標
+    &quot;speed_y&quot;: 0,  # 縦の速さ（マイナスで上、プラスで下）
+    &quot;on_ground&quot;: True,  # 地面に乗っているか
+}
+
+game = {
+    &quot;state&quot;: &quot;title&quot;,  # 今の画面（title / play / gameover）
+    &quot;wait&quot;: 0,  # 画面が切り替わってから何回updateしたか
+}
+</code></pre>
+        <p>day3で <code>character_info</code> っていう辞書を作って、キャラの座標を入れたよね。それと同じ使い方！
+        <code>player</code> にはキャラの情報、<code>game</code> にはゲーム全体の情報が入っているよ。</p>
+        <p><code>game[&quot;state&quot;]</code> には、今どの画面にいるかが文字で入っているよ。</p>
+        <table>
+        <tr>
+        <td>"title"</td>
+        <td>タイトル画面</td>
+        </tr>
+        <tr>
+        <td>"play"</td>
+        <td>プレイ中</td>
+        </tr>
+        <tr>
+        <td>"gameover"</td>
+        <td>ゲームオーバー画面</td>
+        </tr>
+        </table>
+        <p>この文字を書き換えるだけで、画面が切り替わる仕組みになっているよ。</p>
+        <h2 id="便利な関数完成済み">便利な関数（完成済み）</h2>
+        <p><code>tapped()</code>（タップされたか調べる）や <code>hit_spike()</code>（トゲに当たったか調べる）など、ちょっとややこしい計算をしてくれる関数が用意してあるよ。ここは書き換えなくてOK。中身がわからなくても、<strong>名前を呼べば使える</strong> のが関数のいいところだね。</p>
+        <h2 id="update-と-draw">update と draw</h2>
+        <p>day3でやった、<code>update()</code> でデータを更新して、<code>draw()</code> で絵を描く、っていう流れはそのまま。
+        <code>draw()</code> のほうはもう完成しているので、今日書くのは主に <code>update()</code> のまわりだよ。</p>
+        <h3 id="参考キャラは画面の上で止まっている">参考：キャラは画面の上で止まっている？</h3>
+        <p>実はこのゲーム、キャラは画面の同じ場所（左から48ピクセル）にずっと描かれていて、 <strong>コースのほうを左に動かして</strong> 走っているように見せているんだよね。電車の窓から外を見ると、自分は座ったままなのに景色が流れていくのと同じ。<code>player[&quot;x&quot;]</code> は「コースの上で、キャラが今どこにいるか」を表しているよ。</p>
+        <h1 id="穴埋めのやり方">穴埋めのやり方</h1>
+        <p>コードの中に、こんなところが7か所あるよ。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ★穴埋め①【day3 キャラを動かす】キャラの &quot;x&quot; を SPEED だけ増やそう
+#   いま　：キャラが止まったまま。画面も動かない
+#   書くと：キャラが右に進む（画面の方が左に流れる）
+#   ヒント：day3 の character_info[&quot;x&quot;] = character_info[&quot;x&quot;] + 1 と同じ形
+# ↓↓↓ ここに書く（穴埋め①）↓↓↓
+
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        <ul>
+        <li><code>【day3 キャラを動かす】</code> みたいな部分は、何日目に勉強した何を使うかのヒント</li>
+        <li><code>いま</code> は、穴が空いている今の動き</li>
+        <li><code>書くと</code> は、正しく書けたときの動き</li>
+        </ul>
+        <p><strong>「↓↓↓ ここに書く」と「↑↑↑ ここまで」のあいだ</strong> に、コードを書いていこう。</p>
+        <p>進めるときのルールはひとつだけ。</p>
+        <p><strong>1つ書いたら、必ず実行して動きを確かめる！</strong></p>
+        <p>穴が空いたままでもゲームは動くようにしてあるので、1つ埋めるたびに「さっきとどう変わったか」を見てみよう。まとめて全部書いてから実行すると、どこで間違えたのかわからなくなっちゃうからね。</p>
+        <p>穴の番号は、ファイルの上からの順番じゃなくて、 <strong>埋めていく順番</strong> になっているよ。①から順番に探して進めよう。</p>
+        <h1 id="穴埋め①-キャラを走らせよう">穴埋め①　キャラを走らせよう</h1>
+        <p>まずはキャラを右に走らせよう。<code>update_play()</code> の中にある穴埋め①を探してね。</p>
+        <p>day3でキャラを右に動かしたときは、update関数の中で <code>character_info[&quot;x&quot;]</code> を1ずつ増やしたよね。今回は、<code>player[&quot;x&quot;]</code> を <code>SPEED</code> ずつ増やせばOK。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め①）↓↓↓
+player[&quot;x&quot;] = player[&quot;x&quot;] + SPEED
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行して、スペースキーでスタートしてみよう。</p>
+        <ul>
+        <li>キャラが右に進んで、コースが左に流れていけばOK！</li>
+        <li>壁にぶつかっても止まらず、上に乗り上げて進んでいくけど、それで大丈夫。ぶつかったときの処理はまだ書いていないからね。</li>
+        </ul>
+        <h1 id="穴埋め②-ジャンプさせよう">穴埋め②　ジャンプさせよう</h1>
+        <p>次はジャンプ。穴埋め①のちょっと下にある、穴埋め②を探そう。</p>
+        <p>ジャンプできるのは、 <strong>地面に乗っていて、しかもタップされたとき</strong> だけ。空中でもジャンプできちゃったら、ずっと飛んでいられるもんね。
+        「AかつB」っていう条件は、day2でやった <code>and</code> でつなげばいいんだったね。</p>
+        <p>ジャンプするときは、縦の速さ <code>player[&quot;speed_y&quot;]</code> を <code>-JUMP_POWER</code> にするよ。day3でやったとおり、y座標は <strong>下に行くほど大きくなる</strong> から、上に動かすにはマイナスの速さにするんだね。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め②）↓↓↓
+if player[&quot;on_ground&quot;] and tapped():
+    player[&quot;speed_y&quot;] = -JUMP_POWER
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行してスペースキーを押してみると……</p>
+        <p>キャラが上にすっ飛んでいって、帰ってこない ＼(^o^)／</p>
+        <p>でもこれで正解！ジャンプした後に落ちてくる処理を、まだ書いていないからだね。</p>
+        <h1 id="穴埋め③-重力をつけよう">穴埋め③　重力をつけよう</h1>
+        <p>上に飛んでいったキャラを、地面に戻ってこさせよう。穴埋め③を探してね。</p>
+        <p>day3でジャンプを作ったとき、「ジャンプの速さを1ずつ減らす」ことで、だんだんゆっくり上がって、最後は落ちてくるようにしたよね。今回もおんなじ考え方。</p>
+        <p>毎回のupdateで、縦の速さ <code>player[&quot;speed_y&quot;]</code> に <code>GRAVITY</code>（1）を足していこう。</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>-11 → -10 → -9 → ・・・ → -1 → 0 → 1 → 2 → ・・・
+（上向きに速い）   （だんだんゆっくり）  （止まる）  （下向きに速くなる）
+</code></pre>
+        <p>こんなふうに速さが変わっていって、山なりにジャンプできるようになるよ。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め③）↓↓↓
+player[&quot;speed_y&quot;] = player[&quot;speed_y&quot;] + GRAVITY
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>山なりにジャンプして、地面に着地すればOK！</li>
+        <li>着地したら、またジャンプできるはず。</li>
+        </ul>
+        <p>ここまでで、だいぶゲームっぽくなってきたね！</p>
+        <h1 id="穴埋め④-ぶつかったらゲームオーバーにしよう">穴埋め④　ぶつかったらゲームオーバーにしよう</h1>
+        <p>今のままだと、壁にぶつかっても平気で乗り上げていく無敵状態。ちゃんとミスになるようにしよう。</p>
+        <p>コードの中には、<code>miss()</code> っていう関数がすでにあって、壁にぶつかったときに呼ばれるようになっているよ。でも、肝心の中身が空っぽなので、呼ばれても何も起きないんだよね。<code>miss()</code> の中の穴埋め④を探そう。</p>
+        <p>ここでは、今の画面 <code>game[&quot;state&quot;]</code> を <code>&quot;gameover&quot;</code> に変えるだけ。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め④）↓↓↓
+game[&quot;state&quot;] = &quot;gameover&quot;
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>たった1行だけど、実行してみると</p>
+        <ul>
+        <li>壁に横からぶつかると、キャラが止まって「TAP to TRY AGAIN」が出る！</li>
+        </ul>
+        <p><code>game[&quot;state&quot;]</code> が <code>&quot;gameover&quot;</code> になると、<code>update()</code> が <code>update_play()</code> を呼ばなくなるからキャラが止まるし、<code>draw()</code> がゲームオーバーの文字を出してくれる、っていう仕組みになっているよ。</p>
+        <p>ただ、タップしても何も起きない。やり直しの処理をまだ書いていないからだね。止めたいときは、ウィンドウを閉じるかEscキーで終了しよう。</p>
+        <details>
+        <summary>参考：本来の当たり判定の考え方</summary>
+        <p>ちょっと考えてみよう。半径２センチの円と、３センチの円があったとしよう。この２つが当たっているかどうかを判定する条件はなんだろう？</p>
+        <!-- big -->
+        <img class="img_big" src="img/hit_detection1_big.png" alt="hit_detection1">
+        <p>そう、中心同士の距離が２＋３＝５センチ以下かどうか、だよね。
+        そのとおりなんだけど、pyxelの画面では、こんな感じのｘ座標、ｙ座標で、キャラクターや物体の場所が表される。この２つが当たってるかどうか、どうやって判定する？</p>
+        <!-- big -->
+        <img class="img_big" src="img/hit_detection2_big.png" alt="hit_detection2">
+        <h3 id="みんな大好き数学の時間だぜ">みんな大好き数学の時間だぜ</h3>
+        <p>三平方の定理を思い出してみよう。
+        こういう直角三角形をおいてみると、円の中心同士の距離がわかる</p>
+        <!-- small -->
+        <img class="img_small" src="img/hit_detection3_small.png" alt="aaa">
+        <p>？の部分を求めるには</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>？の２乗 ＝ ４の２乗 ＋ ３の２乗
+</code></pre>
+        <p>なので、？は５。つまり、当たっとるやないかい！ってこと
+        すごいぜ数学！！数学大好き！！！</p>
+        <p>みんなが「なんだよこのクソゲー当たり判定ザルかよｗｗ金返せ！！」って言ってる裏では、プログラマーのいろんな工夫や努力があるわけです</p>
+        <p>例えば、モンスターハンターみたいな大人数で戦うオンラインゲームでは、本来のあたり判定のタイミングではなくて、まだ当たってない、早い段階で判定を入れたりする。なぜかと言うと、インターネットの｢ラグ｣があるから。ラグを計算して、ちょっと早めに当たり判定を入れておくと、皆さんの画面では、ちょうどいいタイミングでモンスターにダメージが入るわけだ</p>
+        <!-- big -->
+        <img class="img_big" src="img/lag_hit_timing_big.png" alt="ラグを見こして早めに当たり判定を入れるイメージ">
+        </details>
+        <h1 id="穴埋め⑤-タップでやり直せるようにしよう">穴埋め⑤　タップでやり直せるようにしよう</h1>
+        <p>ゲームオーバー画面でタップしたら、もう一回遊べるようにしよう。今度は <code>update()</code> の中の穴埋め⑤だよ。</p>
+        <p><code>update()</code> を見てみると、今の画面によってやることを分けているよね。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>if game[&quot;state&quot;] == &quot;title&quot;:
+    if tapped():
+        start_play()
+elif game[&quot;state&quot;] == &quot;play&quot;:
+    update_play()
+</code></pre>
+        <p>day2でやった <code>if</code> と <code>elif</code> だね。ここに、 <strong>今の画面が <code>&quot;gameover&quot;</code> のとき</strong> を <code>elif</code> で付け足そう。その中で、タップされたら <code>start_play()</code> を呼んでやり直すよ。タイトル画面のときとほぼ同じ形で書けるね。</p>
+        <p>ただし、ひとつだけ注意。ミスした瞬間にスペースキーを連打していると、ゲームオーバー画面を見る前にやり直しになっちゃう。そこで、「ゲームオーバーになってから、updateを10回より多くした」（<code>game[&quot;wait&quot;] &gt; 10</code>）っていう条件も <code>and</code> でつなげておこう。1秒に30回updateしているから、だいたい0.3秒待つ感じだね。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め⑤）↓↓↓
+elif game[&quot;state&quot;] == &quot;gameover&quot;:
+    if game[&quot;wait&quot;] &gt; 10 and tapped():
+        start_play()
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行して、わざと壁にぶつかってからタップしてみよう。</p>
+        <ul>
+        <li>プレイが始まる！……けど、 <strong>ミスした場所から始まって、すぐまたゲームオーバーになる</strong> はず。</li>
+        </ul>
+        <p>壁の中から再スタートしてるんだから、そりゃそうなるよね。これを直すのが次の穴埋め⑥。</p>
+        <h1 id="穴埋め⑥-スタート地点からやり直そう">穴埋め⑥　スタート地点からやり直そう</h1>
+        <p><code>start_play()</code> は、プレイを始めるときに呼ばれる関数。穴埋め⑥はこの中にあるよ。</p>
+        <p>今は画面を <code>&quot;play&quot;</code> にしているだけなので、キャラの位置はミスした場所のまま。ここで、キャラの <code>&quot;x&quot;</code>・<code>&quot;y&quot;</code>・<code>&quot;speed_y&quot;</code> を、 <strong>スタートのときの値</strong> に戻そう。</p>
+        <p>スタートのときの値って何だっけ？と思ったら、上のほうにある <code>player = { ... }</code> を見てみよう。最初に入れている値が、そのまま答えになっているよ。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め⑥）↓↓↓
+player[&quot;x&quot;] = PLAYER_SCREEN_X
+player[&quot;y&quot;] = START_Y
+player[&quot;speed_y&quot;] = 0
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p><code>&quot;on_ground&quot;</code> を <code>True</code> に戻す行は、すぐ下にもう書いてあるよ。</p>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>ゲームオーバーのあとタップすると、スタート地点から始まる！</li>
+        <li>何回でもやり直せる！</li>
+        </ul>
+        <p>……でも、よく見るとトゲの上を素通りしているはず。最後の穴埋めで、トゲに当たり判定をつけよう。</p>
+        <h1 id="穴埋め⑦-トゲに当たったらミスにしよう">穴埋め⑦　トゲに当たったらミスにしよう</h1>
+        <p>いよいよラスト！<code>update_play()</code> の一番下にある穴埋め⑦だよ。</p>
+        <p>すぐ上に、こんなリストが用意されているよね。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>body = [(x + 4, y + 8), (x + 11, y + 8), (x + 2, y + 15), (x + 13, y + 15), (x + 8, y + 12)]
+</code></pre>
+        <p>これは、キャラの体の5か所の座標を並べたもの。この5か所のどこか1つでもトゲに入っていたら、ミスにしたいわけだね。</p>
+        <!-- TODO 画像（small）：16x16のキャラに、当たり判定の5か所を点で示した図 -->
+        <p>「リストの中身を1つずつ取り出して、同じことをする」……day2でやった <code>for</code> の出番！
+        取り出した座標を <code>hit_spike(px, py)</code> に渡すと、トゲに入っていたら <code>True</code> を返してくれるので、そのときに <code>miss()</code> を呼ぼう。</p>
+        <p><code>for px, py in body:</code> って書くと、<code>( )</code> の中の2つの数が、<code>px</code> と <code>py</code> に1つずつ入るよ。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め⑦）↓↓↓
+for px, py in body:
+    if hit_spike(px, py):
+        miss()
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>トゲに当たるとゲームオーバーになる！</li>
+        <li>何もしないでいると、スタートから2秒くらいで最初のトゲにやられるはず。</li>
+        </ul>
+        <p>これで <strong>day4のゲームは完成！</strong> おめでとう！🎉
+        壁とトゲをジャンプでよけて、どこまで進めるかチャレンジしてみよう。</p>
+        <h3 id="参考コースの最後まで行けたら">参考：コースの最後まで行けたら</h3>
+        <p>コースは全部で約68秒。最後まで行けた人はすごい！ただ、コースの先にはまだ何もないので、キャラは画面の下に落ちていっちゃう。落ちたときの処理やゴールはday5で作るので、今日はEscキーで終了しよう。</p>
+        <h1 id="うまく動かないときは">うまく動かないときは</h1>
+        <h2 id="エラーが出て起動しない">エラーが出て起動しない</h2>
+        <p>エラーメッセージの中に、何行目でエラーが出たかが書いてあるよ。その行と、その前後の行を見てみよう。よくあるのはこんなミス。</p>
+        <ul>
+        <li><code>&quot;</code> や <code>]</code>、<code>)</code> の閉じ忘れ</li>
+        <li><code>:</code> の付け忘れ</li>
+        <li>字下げ（行の始めのスペース）がずれている</li>
+        <li>変数名のつづり間違い（<code>player</code> を <code>plyer</code> にしちゃう、など）</li>
+        </ul>
+        <h2 id="起動はするけど思った動きにならない">起動はするけど、思った動きにならない</h2>
+        <p>書く場所を間違えていないか確認しよう。「↓↓↓ ここに書く」と「↑↑↑ ここまで」のあいだに書けているかな？
+        それでもわからないときは、答えと1文字ずつ見比べてみよう。</p>
+        <h1 id="早く終わった人へ数字を変えて遊んでみよう">早く終わった人へ：数字を変えて遊んでみよう</h1>
+        <p>一番上の「ゲームの設定」の数字を変えると、遊び心地がガラッと変わるよ。</p>
+        <table>
+        <thead>
+        <tr>
+        <th style="text-align:center">変数</th>
+        <th style="text-align:center">今の値</th>
+        <th style="text-align:left">変えるとどうなる？</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td style="text-align:center"><code>SPEED</code></td>
+        <td style="text-align:center">3</td>
+        <td style="text-align:left">走る速さ</td>
+        </tr>
+        <tr>
+        <td style="text-align:center"><code>JUMP_POWER</code></td>
+        <td style="text-align:center">11</td>
+        <td style="text-align:left">ジャンプの高さ</td>
+        </tr>
+        <tr>
+        <td style="text-align:center"><code>GRAVITY</code></td>
+        <td style="text-align:center">1</td>
+        <td style="text-align:left">重力の強さ（大きいとすぐ落ちる）</td>
+        </tr>
+        <tr>
+        <td style="text-align:center"><code>MAX_FALL</code></td>
+        <td style="text-align:center">10</td>
+        <td style="text-align:left">落ちる速さの上限</td>
+        </tr>
+        </tbody>
+        </table>
+        <ul>
+        <li>月面みたいにふわふわジャンプにするには？</li>
+        <li>激ムズの高速モードにするには？</li>
+        </ul>
+        <p>いろいろ試してみよう。ただし、数字を変えすぎると、どうやってもクリアできないコースになっちゃうかも。元の数字はメモしておこうね。</p>
+        <p>ゲームの名前を変えたい人は、<code>GAME_TITLE</code> の文字を書き換えてみよう。タイトル画面に出る名前が変わるよ。</p>
+        <h1 id="次回予告">次回予告</h1>
+        <p>day5では、今日のゲームに</p>
+        <ul>
+        <li>回転しながらジャンプする演出</li>
+        <li>BGM（曲が終わったらクリア！）</li>
+        <li>進み具合（％）や挑戦回数の表示</li>
+        </ul>
+        <p>なんかを付け足して、さらにゲームっぽくしていくよ。
+        さらに、自分で描いたキャラやコース、自分で選んだBGMに入れ替えて、 <strong>自分だけのゲーム</strong> にアレンジしていくのでお楽しみに！</p>
+    </div>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
