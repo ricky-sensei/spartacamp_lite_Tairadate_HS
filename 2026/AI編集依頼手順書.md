@@ -87,7 +87,7 @@ img/pyxel_small.png -> <img class="img_small" src="img/pyxel_small.png" ...>
 img/error_small.svg -> <img class="img_small" src="img/error_small.svg" ...>
 ```
 
-画像はPNGとSVGのどちらでもよく、接尾辞とclassの対応は拡張子にかかわらず同じ。
+画像はPNG・SVG・GIFのどれでもよく、接尾辞とclassの対応は拡張子にかかわらず同じ。
 
 画像直前のコメントとファイル名の接尾辞が異なる場合は、ファイル名の接尾辞を優先し、不一致があることを報告する。
 

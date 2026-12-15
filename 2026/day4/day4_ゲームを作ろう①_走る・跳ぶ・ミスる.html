@@ -16,7 +16,7 @@
     <div id="pagetop"></div>
     <div class="crossnote markdown-preview">
 
-        <!-- TODO 画像（top）：完成したゲームのプレイ画面 -->
+        <p><img class="img_top" src="img/day4_final_demo_top.gif" alt="完成版のゲームのプレイ画面"></p>
         <h1 id="maintitle">day4 ゲームを作ろう① 走る・跳ぶ・ミスる</h1>
         <p>いよいよ今日からゲーム制作！day4とday5の2日間で、キャラが勝手に右へ走っていって、タップでジャンプしながら壁やトゲをよけていく「ランゲーム」を作るよ。ジオメトリーダッシュみたいなやつ、って言ったらピンとくる人もいるかも。</p>
         <p>ゼロから全部書くと2日じゃとても終わらないので、今回は コードの <strong>穴</strong> を埋めていく形で作っていくよ。穴に入るのは、day1〜day3で勉強した書き方だけ。「あのとき習ったやつ、ゲームだとこう使うのか！」っていうのを体験してみよう。</p>
@@ -87,6 +87,44 @@ game = {
         <p>この文字を書き換えるだけで、画面が切り替わる仕組みになっているよ。</p>
         <h2 id="便利な関数完成済み">便利な関数（完成済み）</h2>
         <p><code>tapped()</code>（タップされたか調べる）や <code>hit_spike()</code>（トゲに当たったか調べる）など、ちょっとややこしい計算をしてくれる関数が用意してあるよ。ここは書き換えなくてOK。中身がわからなくても、<strong>名前を呼べば使える</strong> のが関数のいいところだね。</p>
+        <table>
+        <thead>
+        <tr>
+        <th>関数</th>
+        <th>やってくれること</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>tapped()</code></td>
+        <td>スペースキーか、画面のタップ（クリック）が押されたら <code>True</code> を返す</td>
+        </tr>
+        <tr>
+        <td><code>tile_at(px, py)</code></td>
+        <td>コースの点（px, py）に、どのタイルが置いてあるかを調べる</td>
+        </tr>
+        <tr>
+        <td><code>part_at(px, py)</code></td>
+        <td>コースの点（px, py）にある部品の番号を返す（何もない＝0、地面＝1、トゲ＝2）</td>
+        </tr>
+        <tr>
+        <td><code>hit_spike(px, py)</code></td>
+        <td>点（px, py）がトゲの三角形の中に入っていたら <code>True</code> を返す</td>
+        </tr>
+        <tr>
+        <td><code>ground_top(px, py)</code></td>
+        <td>点（px, py）がある地面ブロックの、一番上のy座標を返す</td>
+        </tr>
+        <tr>
+        <td><code>text_center(y, s, col)</code></td>
+        <td>文字 s を、画面の横の真ん中に書く</td>
+        </tr>
+        <tr>
+        <td><code>draw_course()</code></td>
+        <td>コースとキャラを描く</td>
+        </tr>
+        </tbody>
+        </table>
         <h2 id="update-と-draw">update と draw</h2>
         <p>day3でやった、<code>update()</code> でデータを更新して、<code>draw()</code> で絵を描く、っていう流れはそのまま。
         <code>draw()</code> のほうはもう完成しているので、今日書くのは主に <code>update()</code> のまわりだよ。</p>
@@ -113,6 +151,7 @@ game = {
         <p>穴が空いたままでもゲームは動くようにしてあるので、1つ埋めるたびに「さっきとどう変わったか」を見てみよう。まとめて全部書いてから実行すると、どこで間違えたのかわからなくなっちゃうからね。</p>
         <p>穴の番号は、ファイルの上からの順番じゃなくて、 <strong>埋めていく順番</strong> になっているよ。①から順番に探して進めよう。</p>
         <h1 id="穴埋め①-キャラを走らせよう">穴埋め①　キャラを走らせよう</h1>
+        <p><img class="img_big" src="img/day4_hole1_run_big.gif" alt="穴埋め①を書いて、キャラが右に走っていく画面"></p>
         <p>まずはキャラを右に走らせよう。<code>update_play()</code> の中にある穴埋め①を探してね。</p>
         <p>day3でキャラを右に動かしたときは、update関数の中で <code>character_info[&quot;x&quot;]</code> を1ずつ増やしたよね。今回は、<code>player[&quot;x&quot;]</code> を <code>SPEED</code> ずつ増やせばOK。</p>
         <details>
@@ -141,6 +180,7 @@ if player[&quot;on_ground&quot;] and tapped():
 </code></pre>
         </details>
         <p>実行してスペースキーを押してみると……</p>
+        <p><img class="img_big" src="img/day4_hole2_jump_big.gif" alt="スペースキーを押すと、キャラが上へ飛んでいって帰ってこない画面"></p>
         <p>キャラが上にすっ飛んでいって、帰ってこない ＼(^o^)／</p>
         <p>でもこれで正解！ジャンプした後に落ちてくる処理を、まだ書いていないからだね。</p>
         <h1 id="穴埋め③-重力をつけよう">穴埋め③　重力をつけよう</h1>
@@ -159,6 +199,7 @@ player[&quot;speed_y&quot;] = player[&quot;speed_y&quot;] + GRAVITY
 </code></pre>
         </details>
         <p>実行してみよう。</p>
+        <p><img class="img_big" src="img/day4_hole3_gravity_big.gif" alt="キャラが山なりにジャンプして、地面に着地する画面"></p>
         <ul>
         <li>山なりにジャンプして、地面に着地すればOK！</li>
         <li>着地したら、またジャンプできるはず。</li>
@@ -176,6 +217,7 @@ game[&quot;state&quot;] = &quot;gameover&quot;
 </code></pre>
         </details>
         <p>たった1行だけど、実行してみると</p>
+        <p><img class="img_big" src="img/day4_hole4_gameover_big.gif" alt="壁に横からぶつかると、キャラが止まって「TAP to TRY AGAIN」が出る画面"></p>
         <ul>
         <li>壁に横からぶつかると、キャラが止まって「TAP to TRY AGAIN」が出る！</li>
         </ul>
@@ -270,6 +312,7 @@ for px, py in body:
 </code></pre>
         </details>
         <p>実行してみよう。</p>
+        <p><img class="img_big" src="img/day4_hole7_spike_big.gif" alt="トゲに当たるとゲームオーバーになり、タップでスタート地点からやり直せる画面"></p>
         <ul>
         <li>トゲに当たるとゲームオーバーになる！</li>
         <li>何もしないでいると、スタートから2秒くらいで最初のトゲにやられるはず。</li>
@@ -295,31 +338,31 @@ for px, py in body:
         <table>
         <thead>
         <tr>
-        <th style="text-align:center">変数</th>
-        <th style="text-align:center">今の値</th>
-        <th style="text-align:left">変えるとどうなる？</th>
+        <th>変数</th>
+        <th>今の値</th>
+        <th>変えるとどうなる？</th>
         </tr>
         </thead>
         <tbody>
         <tr>
-        <td style="text-align:center"><code>SPEED</code></td>
-        <td style="text-align:center">3</td>
-        <td style="text-align:left">走る速さ</td>
+        <td><code>SPEED</code></td>
+        <td>3</td>
+        <td>走る速さ</td>
         </tr>
         <tr>
-        <td style="text-align:center"><code>JUMP_POWER</code></td>
-        <td style="text-align:center">11</td>
-        <td style="text-align:left">ジャンプの高さ</td>
+        <td><code>JUMP_POWER</code></td>
+        <td>11</td>
+        <td>ジャンプの高さ</td>
         </tr>
         <tr>
-        <td style="text-align:center"><code>GRAVITY</code></td>
-        <td style="text-align:center">1</td>
-        <td style="text-align:left">重力の強さ（大きいとすぐ落ちる）</td>
+        <td><code>GRAVITY</code></td>
+        <td>1</td>
+        <td>重力の強さ（大きいとすぐ落ちる）</td>
         </tr>
         <tr>
-        <td style="text-align:center"><code>MAX_FALL</code></td>
-        <td style="text-align:center">10</td>
-        <td style="text-align:left">落ちる速さの上限</td>
+        <td><code>MAX_FALL</code></td>
+        <td>10</td>
+        <td>落ちる速さの上限</td>
         </tr>
         </tbody>
         </table>
