@@ -31,29 +31,18 @@
         </ul>
         <!-- TODO 画像（big）：プレイ中の画面（上の表示に矢印で「進み具合」「ベスト記録」「挑戦回数」）とクリア画面を並べたもの -->
         <h1 id="準備しよう">準備しよう</h1>
-        <p>今日は新しいファイルを配るよ。day4で書いたところは、もう書き込んであるので安心してね。</p>
-        <table>
-        <tr>
-        <td>day5_start.py</td>
-        <td>今日書き込んでいくゲームのコード（穴あき）</td>
-        </tr>
-        <tr>
-        <td>character.pyxres</td>
-        <td>キャラの絵とコースが入ったファイル（day4と同じもの）</td>
-        </tr>
-        <tr>
-        <td>bgmフォルダ</td>
-        <td>BGMの曲（OGGファイル）が入ったフォルダ</td>
-        </tr>
-        </table>
+        <p>今日も、day4で使った <code>student</code> フォルダで続けていくよ。
+        配られた <code>day5_start.py</code> を、<code>student</code> フォルダの中に入れよう。day4で書いたところは、もう書き込んであるので安心してね。</p>
         <!-- TODO 配布方法（どこからダウンロードするか）を書く -->
-        <p>3つとも、同じフォルダの中に入れよう。こんな形になっていればOK。</p>
-        <pre data-role="codeBlock" data-info="" class="language-text"><code>好きなフォルダ
-├── day5_start.py
+        <p>こんな形になっていればOK。</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>student
+├── day4_start.py
+├── day5_start.py    ← 今日入れたファイル
 ├── character.pyxres
 └── bgm
     └── sample_bgm.ogg
 </code></pre>
+        <p>今日使う曲は、day4のときから入っていた <code>bgm</code> フォルダの中にあるよ。</p>
         <p>準備ができたら、そのまま <code>day5_start.py</code> を実行してみよう。スタートすると曲が流れて、day4と同じように遊べるはず。
         画面の上に <code>0%</code>、<code>BEST 0%</code>、<code>TRY 0</code> っていう表示が増えているけど、何回やっても0のまま。今日はここを動かしていくよ。</p>
         <h1 id="day4から増えたところ">day4から増えたところ</h1>
@@ -325,7 +314,7 @@ BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
         <ul>
         <li><code>else:</code> の字下げが、上の <code>if</code> とそろっていない</li>
         <li><code>BGM_FILE</code> のファイル名のつづり間違いや、<code>bgm/</code> の付け忘れ（曲のファイルが見つからないエラーになる）</li>
-        <li><code>bgm</code> フォルダや <code>character.pyxres</code> が、<code>day5_start.py</code> と同じフォルダに入っていない</li>
+        <li><code>day5_start.py</code> を、<code>student</code> フォルダの中（<code>character.pyxres</code> や <code>bgm</code> フォルダと同じ場所）に入れていない</li>
         </ul>
         <h2 id="描いたキャラやコースが変わらない">描いたキャラやコースが変わらない</h2>
         <p>pyxel editorで保存したかな？ 保存してから、ゲームをもう一度実行しよう。</p>
