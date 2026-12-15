@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>day5 ゲームを作ろう② 仕上げて自分のゲームにしよう</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+</head>
+
+<body for="html-export" data-header-base-path="../">
+    <div id="pagetop"></div>
+    <div class="crossnote markdown-preview">
+
+        <!-- TODO 画像（top）：day5完成版のプレイ画面（回転ジャンプ・上の表示・CLEAR!が映るGIF） -->
+        <h1 id="maintitle">day5 ゲームを作ろう② 仕上げて自分のゲームにしよう</h1>
+        <p>いよいよゲーム制作の2日目、そして授業の最終日！
+        day4で作った「走る・跳ぶ・ミスる」ゲームに、BGMやクリア、記録の表示を付け足して、ちゃんと「終わりのあるゲーム」に仕上げよう。</p>
+        <p>後半は、キャラ・コース・BGMを入れ替えて、 <strong>自分だけのゲーム</strong> にアレンジするよ。最後はみんなの作品を発表しあうので、お楽しみに！</p>
+        <h1 id="今日作るもの">今日作るもの</h1>
+        <p>今日のゴールはこんな感じ。</p>
+        <ul>
+        <li>画面の上に、進み具合（％）・ベスト記録・挑戦回数が出る</li>
+        <li>曲が最後まで流れたら「CLEAR!」</li>
+        <li>ジャンプ中に、キャラがくるくる回る</li>
+        <li>キャラ・コース・BGMを入れ替えて、自分のゲームにする</li>
+        </ul>
+        <!-- TODO 画像（big）：プレイ中の画面（上の表示に矢印で「進み具合」「ベスト記録」「挑戦回数」）とクリア画面を並べたもの -->
+        <h1 id="準備しよう">準備しよう</h1>
+        <p>今日は新しいファイルを配るよ。day4で書いたところは、もう書き込んであるので安心してね。</p>
+        <table>
+        <tr>
+        <td>day5_start.py</td>
+        <td>今日書き込んでいくゲームのコード（穴あき）</td>
+        </tr>
+        <tr>
+        <td>character.pyxres</td>
+        <td>キャラの絵とコースが入ったファイル（day4と同じもの）</td>
+        </tr>
+        <tr>
+        <td>bgmフォルダ</td>
+        <td>BGMの曲（OGGファイル）が入ったフォルダ</td>
+        </tr>
+        </table>
+        <!-- TODO 配布方法（どこからダウンロードするか）を書く -->
+        <p>3つとも、同じフォルダの中に入れよう。こんな形になっていればOK。</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>好きなフォルダ
+├── day5_start.py
+├── character.pyxres
+└── bgm
+    └── sample_bgm.ogg
+</code></pre>
+        <p>準備ができたら、そのまま <code>day5_start.py</code> を実行してみよう。スタートすると曲が流れて、day4と同じように遊べるはず。
+        画面の上に <code>0%</code>、<code>BEST 0%</code>、<code>TRY 0</code> っていう表示が増えているけど、何回やっても0のまま。今日はここを動かしていくよ。</p>
+        <h1 id="day4から増えたところ">day4から増えたところ</h1>
+        <p>穴埋めに入る前に、day4のコードから増えたところを見ておこう。</p>
+        <h2 id="自分のゲームにするための設定">自分のゲームにするための設定</h2>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>BGM_FILE = &quot;bgm/sample_bgm.ogg&quot;  # 曲のファイル（OGG）
+BGM_SEC = 45  # 曲の長さ（秒）。曲が終わったらクリア
+BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
+GAME_TITLE = &quot;RICKYMAN DASH&quot;  # ゲームの名前
+</code></pre>
+        <p>コードの一番上に、曲とゲームの名前の設定が並んでいるよ。後半のアレンジでは、ここを書き換えて自分のゲームにしていくよ。</p>
+        <h2 id="ゲームの情報が増えた">ゲームの情報が増えた</h2>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>game = {
+    &quot;state&quot;: &quot;title&quot;,  # 今の画面（title / play / gameover / clear）
+    &quot;wait&quot;: 0,  # 画面が切り替わってから何回updateしたか
+    &quot;frame&quot;: 0,  # プレイを始めてから何回updateしたか
+    &quot;progress&quot;: 0,  # 今回の進み具合（％）
+    &quot;best&quot;: 0,  # ベスト記録（％）
+    &quot;attempt&quot;: 0,  # 挑戦回数
+}
+</code></pre>
+        <p>辞書 <code>game</code> に、記録のための情報が増えたよ。画面の上の表示は、この中身をそのまま出しているだけ。だから、 <strong>中身の数字を正しく増やしたり書き換えたりすれば、表示も変わる</strong> っていう仕組みだね。</p>
+        <p><code>&quot;state&quot;</code> には、クリア画面の <code>&quot;clear&quot;</code> も増えたよ。</p>
+        <h2 id="新しく出てくる関数">新しく出てくる関数</h2>
+        <table>
+        <thead>
+        <tr>
+        <th>関数</th>
+        <th>やってくれること</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>clear()</code></td>
+        <td>クリアしたときに呼ぶ。画面を <code>&quot;clear&quot;</code> にして、曲を止める</td>
+        </tr>
+        <tr>
+        <td><code>draw_hud()</code></td>
+        <td>画面の上に、進み具合のバーと、％・ベスト記録・挑戦回数を表示する</td>
+        </tr>
+        <tr>
+        <td><code>pyxel.play(0, 63)</code></td>
+        <td>読み込んでおいた曲を、最初から流す</td>
+        </tr>
+        <tr>
+        <td><code>pyxel.stop(0)</code></td>
+        <td>流れている曲を止める</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>曲を読み込んだり流したりするところは、もう完成しているよ。</p>
+        <h1 id="穴埋め①-挑戦回数を数えよう">穴埋め①　挑戦回数を数えよう</h1>
+        <!-- TODO 画像（big）：やり直すたびにTRYの数字が増えていくGIF -->
+        <p>まずはウォーミングアップ。<code>start_play()</code> の中にある穴埋め①を探そう。</p>
+        <p><code>start_play()</code> は、プレイを始めるたびに呼ばれる関数だったよね。ということは、ここで挑戦回数 <code>game[&quot;attempt&quot;]</code> を1増やせば、始めた回数が数えられるわけだ。</p>
+        <p>day4の穴埋め①で、<code>player[&quot;x&quot;]</code> を <code>SPEED</code> ずつ増やしたのと同じ形で書けるよ。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め①）↓↓↓
+game[&quot;attempt&quot;] = game[&quot;attempt&quot;] + 1
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>スタートすると <code>TRY 1</code> になる！</li>
+        <li>わざとミスしてやり直すと、<code>TRY 2</code>、<code>TRY 3</code>……と増えていく！</li>
+        </ul>
+        <h1 id="穴埋め②-進み具合を計算しよう">穴埋め②　進み具合を計算しよう</h1>
+        <!-- TODO 画像（big）：％が増えて、上のバーが伸びていくGIF -->
+        <p>次は、曲の何％まで進んだかを計算しよう。<code>update_play()</code> の一番上にある穴埋め②だよ。</p>
+        <p>すぐ上の行で、プレイを始めてから何回updateしたかを <code>game[&quot;frame&quot;]</code> で数えているよね。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>game[&quot;frame&quot;] = game[&quot;frame&quot;] + 1
+</code></pre>
+        <p>このゲームは1秒に30回（<code>FPS</code>）updateしていて、曲の長さは45秒（<code>BGM_SEC</code>）。ということは、曲が終わるまでのupdateの回数は</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>BGM_SEC × FPS ＝ 45 × 30 ＝ 1350回
+</code></pre>
+        <p>だね。今の回数がこの1350回のうちの何％かは、「今の回数 × 100 ÷ 全体の回数」で計算できるよ。</p>
+        <h3 id="例えば">例えば</h3>
+        <p>675回目なら、675 × 100 ÷ 1350 ＝ 50 で、50％。ちょうど曲の半分まで来たってことだね。</p>
+        <p>割り算には、day1でやった **<code>//</code>（割り算の商）** を使おう。<code>/</code> を使うと <code>37.03703...</code> みたいな小数になっちゃうけど、<code>//</code> なら <code>37</code> みたいな整数になるので、画面に表示しやすいよ。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め②）↓↓↓
+game[&quot;progress&quot;] = game[&quot;frame&quot;] * 100 // (BGM_SEC * FPS)
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        <p><code>( )</code> で囲んだところは、先に計算されるよ。算数と同じだね。</p>
+        </details>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>左上の％が、0％から少しずつ増えていく！</li>
+        <li>画面の一番上の緑のバーも、右に伸びていく！</li>
+        </ul>
+        <h1 id="穴埋め③-曲が終わったらクリアにしよう">穴埋め③　曲が終わったらクリアにしよう</h1>
+        <!-- TODO 画像（big）：BGM_SECを5にして、5秒でCLEAR!が出るGIF -->
+        <p>今のままだと、曲が終わってもずっと走り続けちゃう。穴埋め②のすぐ下にある穴埋め③で、ゴールを作ろう。</p>
+        <p>updateの回数 <code>game[&quot;frame&quot;]</code> が、曲全体の回数 <code>BGM_SEC * FPS</code> <strong>以上</strong> になったらクリア。day2でやった <code>if</code> を使うね。「以上」は <code>&gt;=</code> で書くんだったね。
+        クリアになったら <code>clear()</code> を呼んで、そのあと <code>return</code> で <code>update_play()</code> を終わりにしよう。<code>return</code> は、day4のコードにも何回か出てきた「ここで関数を終わりにする」っていう書き方だよ。クリアしたのに、キャラが走り続けたりミスしたりしたらおかしいもんね。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め③）↓↓↓
+if game[&quot;frame&quot;] &gt;= BGM_SEC * FPS:
+    clear()
+    return
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>書けたら確かめたいんだけど……45秒間ノーミスで走りきるのは、なかなか大変だよね。
+        そこで、一番上の <code>BGM_SEC</code> を、一時的に <code>5</code> に書き換えてみよう。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>BGM_SEC = 5  # 曲の長さ（秒）。曲が終わったらクリア
+</code></pre>
+        <p>これなら5秒でクリアになるはず。</p>
+        <ul>
+        <li>5秒たつと、曲が止まって「CLEAR!」が出る！</li>
+        <li>少し待ってからタップすると、タイトル画面に戻る！</li>
+        </ul>
+        <p>確かめたら、 **<code>BGM_SEC</code> を <code>45</code> に戻すのを忘れずに！**</p>
+        <h3 id="参考プログラマーもこうやって確かめている">参考：プログラマーもこうやって確かめている</h3>
+        <p>ゲームの最後のほうを確かめたいときに、毎回最初から遊んでいたら日が暮れちゃう。だからゲームを作る人は、こんなふうに数字を一時的に変えて、確かめたいところまでショートカットすることがよくあるよ。「デバッグ」の小技だね。</p>
+        <h1 id="穴埋め④-ベスト記録を残そう">穴埋め④　ベスト記録を残そう</h1>
+        <!-- TODO 画像（big）：ミスするたびにBESTが更新されていくGIF -->
+        <p>何回も挑戦するゲームなら、「今までで一番どこまで行けたか」が気になるよね。<code>miss()</code> の中の穴埋め④で、ベスト記録を残そう。</p>
+        <p>ミスしたときに、今回の進み具合 <code>game[&quot;progress&quot;]</code> が、今までのベスト記録 <code>game[&quot;best&quot;]</code> より <strong>大きかったら</strong>、ベスト記録を書き換えるよ。</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>ベストが30％のとき、40％でミスした → 40 は 30 より大きい → ベストを40％に書き換える
+ベストが30％のとき、10％でミスした → 10 は 30 より大きくない → そのまま（ベストは30％）
+</code></pre>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め④）↓↓↓
+if game[&quot;progress&quot;] &gt; game[&quot;best&quot;]:
+    game[&quot;best&quot;] = game[&quot;progress&quot;]
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>ミスすると、そのときの％が <code>BEST</code> に残る！</li>
+        <li>次の挑戦で、ベストより手前でミスしても、<code>BEST</code> は下がらない！</li>
+        </ul>
+        <h1 id="穴埋め⑤-回転ジャンプにしよう">穴埋め⑤　回転ジャンプにしよう</h1>
+        <!-- TODO 画像（big）：空中でくるくる回って、着地で向きがそろうGIF -->
+        <p>最後は見た目の演出。ジャンプ中にキャラをくるくる回そう。<code>update_play()</code> の中の穴埋め⑤を探してね。</p>
+        <p>キャラを描くところ（<code>draw_course()</code>）は、<code>player[&quot;angle&quot;]</code> の角度だけキャラを回して描くようになっているよ。今は角度がずっと0なので、まっすぐのまま。</p>
+        <p>穴埋め⑤のすぐ上を見ると、こうなっているよね。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>if player[&quot;on_ground&quot;]:
+    # 着地したら、90度ずつの向き（0・90・180・270）にそろえる（完成済み）
+    player[&quot;angle&quot;] = round(player[&quot;angle&quot;] / 90) * 90 % 360
+</code></pre>
+        <p>「地面にいるとき」の処理はもう書いてあるので、 <strong>「そうじゃないとき（空中にいるとき）」</strong> を書き足そう。day2でやった <code>else</code> の出番だね。
+        空中にいるときは、角度 <code>player[&quot;angle&quot;]</code> を <code>SPIN</code>（9度）ずつ増やしていくよ。</p>
+        <p><code>else:</code> は、上の <code>if</code> と <strong>同じ字下げ</strong> で書くのがポイント！</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め⑤）↓↓↓
+else:
+    player[&quot;angle&quot;] = player[&quot;angle&quot;] + SPIN
+# ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>実行してみよう。</p>
+        <ul>
+        <li>ジャンプすると、空中でくるくる回る！</li>
+        <li>着地すると、キャラの向きがピタッとそろう！</li>
+        </ul>
+        <p>これで <strong>ゲームは完成！</strong> おめでとう！🎉
+        45秒間ノーミスで走りきって、「CLEAR!」を目指そう。</p>
+        <h1 id="自分のゲームにアレンジしよう">自分のゲームにアレンジしよう</h1>
+        <p>ここからは、見本のゲームを <strong>自分だけのゲーム</strong> に変えていこう。
+        全部やらなくても大丈夫。やりたいものから選んでね。</p>
+        <table>
+        <tr>
+        <td>ゲームの名前</td>
+        <td>コードの1行を書き換えるだけ。まずはここから！</td>
+        </tr>
+        <tr>
+        <td>BGM</td>
+        <td>好きな曲に入れ替える</td>
+        </tr>
+        <tr>
+        <td>キャラ</td>
+        <td>pyxel editorで、自分のキャラを描く</td>
+        </tr>
+        <tr>
+        <td>コース</td>
+        <td>pyxel editorのタイルマップエディタで、トゲや地面を並べかえる</td>
+        </tr>
+        </table>
+        <h2 id="ゲームの名前を変えよう">ゲームの名前を変えよう</h2>
+        <p>一番上の <code>GAME_TITLE</code> の文字を書き換えよう。タイトル画面と、ウィンドウの上に出る名前が変わるよ。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>GAME_TITLE = &quot;RICKYMAN DASH&quot;  # ゲームの名前
+</code></pre>
+        <p>画面に出せる文字は <strong>英語（半角）だけ</strong> なので注意。日本語にすると、文字が表示されないよ。</p>
+        <h2 id="bgmを変えよう">BGMを変えよう</h2>
+        <p><code>bgm</code> フォルダの中に、先生が用意した曲が入っているよ。好きな曲を選んで、一番上の3行を書き換えよう。</p>
+        <!-- TODO 先生が用意した曲の一覧（ファイル名・曲の長さ（秒）・作者の表示）を表にする -->
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>BGM_FILE = &quot;bgm/sample_bgm.ogg&quot;  # 曲のファイル（OGG）
+BGM_SEC = 45  # 曲の長さ（秒）。曲が終わったらクリア
+BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
+</code></pre>
+        <table>
+        <tr>
+        <td>BGM_FILE</td>
+        <td>曲のファイルの場所。<code>"bgm/</code> のあとに、ファイル名を書く</td>
+        </tr>
+        <tr>
+        <td>BGM_SEC</td>
+        <td>曲の長さ（秒）。曲の一覧に書いてある数字にしよう。クリアのタイミングと、％の計算に使うよ</td>
+        </tr>
+        <tr>
+        <td>BGM_CREDIT</td>
+        <td>曲を作った人の表示。タイトル画面の下に出るよ</td>
+        </tr>
+        </table>
+        <h3 id="注意作った人への感謝を忘れずに">注意：作った人への感謝を忘れずに</h3>
+        <p>ネットで公開されている曲には、「使っていいけど、作った人の名前を出してね」っていうルールがあるものが多いよ。<code>BGM_CREDIT</code> は消さずに、曲の一覧に書いてあるとおりに書こう。
+        それから、お店で売っている曲や、動画サイトから持ってきた曲は、勝手にゲームに使っちゃダメ。今回は先生が用意した曲の中から選んでね。</p>
+        <h3 id="注意長すぎる曲は使えない">注意：長すぎる曲は使えない</h3>
+        <p>コースの長さは、全部で約68秒分。68秒より長い曲にすると、クリアする前にコースが終わって、キャラが下に落ちちゃうよ。</p>
+        <h2 id="キャラを描きかえよう">キャラを描きかえよう</h2>
+        <p><code>character.pyxres</code> を、day3で使ったpyxel editorで開こう。ターミナルで、<code>character.pyxres</code> があるフォルダに移動してから、このコマンドを打つよ。</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>pyxel edit character.pyxres
+</code></pre>
+        <p>イメージエディタのイメージバンク0の <strong>一番左上の16×16</strong> に、リッキーマンが描いてあるよね。ここを自分のキャラに描きかえよう。day3で描いたキャラを見ながら、同じように描き直してもOK！</p>
+        <!-- TODO 画像（small）：イメージバンク0の左上16x16（キャラの場所）を枠で示したpyxel editorの画面 -->
+        <ul>
+        <li>描き終わったら、 <strong>保存ボタンか ctrl + s で保存！</strong> 保存しないと消えちゃうよ。</li>
+        <li>黒（0番の色）は透明になるので、キャラの背景は黒のままにしておこう。</li>
+        <li>キャラは16×16の範囲だけが使われるよ。はみ出したところは表示されないので注意。</li>
+        </ul>
+        <h2 id="コースを改造しよう">コースを改造しよう</h2>
+        <p>コースは、同じ <code>character.pyxres</code> の <strong>タイルマップ0・1・2</strong> に入っていて、左から順番につながっているよ。タイルマップエディタで開いて、トゲや地面を置いたり消したりしてみよう。</p>
+        <!-- TODO 画像（big）：タイルマップエディタの画面（コース・部品の選び方・タイルマップの番号の切り替え） -->
+        <p>コースの部品は、イメージバンク1に16×16の大きさで並んでいるよ。</p>
+        <table>
+        <tr>
+        <td>地面</td>
+        <td>上に乗れる。横や下からぶつかるとミス</td>
+        </tr>
+        <tr>
+        <td>トゲ</td>
+        <td>当たるとミス</td>
+        </tr>
+        <tr>
+        <td>空白</td>
+        <td>何もないところ。置いてある部品を消したいときに使う</td>
+        </tr>
+        </table>
+        <ul>
+        <li>タイルマップエディタのマス目は8×8なので、部品1つは <strong>2×2マス</strong> になるよ。部品を選ぶときは、2×2マスまとめて選ぼう。</li>
+        <li>見本の45秒の曲だと、使うのはタイルマップ0と1だけ（タイルマップ2は、もっと長い曲のときに使われる）。まずはタイルマップ0から改造してみよう。</li>
+        <li>改造したら、 <strong>必ず自分で遊んで、クリアできるか確かめよう！</strong> トゲを並べすぎて、どうやってもジャンプでよけられないコースになっていないかな？</li>
+        <li>コースにはコインやジャンプ台も置いてあるけど、今のコードでは取ったり踏んだりできないよ。これはday6のおまけで作れるようになるので、気になる人は挑戦してみてね。</li>
+        </ul>
+        <h1 id="作品を発表しよう">作品を発表しよう</h1>
+        <p>最後に、みんなで作品を発表しあおう！
+        発表のときは、こんなことを話してみよう。</p>
+        <ul>
+        <li>ゲームの名前</li>
+        <li>こだわったところ（キャラ・コース・曲など）</li>
+        <li>難しかったところ、うまくいったところ</li>
+        </ul>
+        <p>ほかの人のゲームも遊ばせてもらって、「このコースむずすぎｗ」とか「このキャラかわいい！」とか、どんどん感想を伝えよう。</p>
+        <!-- TODO 発表のやり方（順番・時間・作品の回収方法）を書く -->
+        <p>みんなの作品は、授業のあとに先生がWebで遊べる形にして公開する予定だよ。スマホでも遊べるようになるので、お楽しみに！</p>
+        <h1 id="うまく動かないときは">うまく動かないときは</h1>
+        <h2 id="起動したらエラーが出る">起動したらエラーが出る</h2>
+        <p>day4と同じく、エラーメッセージに書いてある行の前後を見てみよう。今日はこんなミスも多いよ。</p>
+        <ul>
+        <li><code>else:</code> の字下げが、上の <code>if</code> とそろっていない</li>
+        <li><code>BGM_FILE</code> のファイル名のつづり間違いや、<code>bgm/</code> の付け忘れ（曲のファイルが見つからないエラーになる）</li>
+        <li><code>bgm</code> フォルダや <code>character.pyxres</code> が、<code>day5_start.py</code> と同じフォルダに入っていない</li>
+        </ul>
+        <h2 id="描いたキャラやコースが変わらない">描いたキャラやコースが変わらない</h2>
+        <p>pyxel editorで保存したかな？ 保存してから、ゲームをもう一度実行しよう。</p>
+        <h2 id="％が100を超えるクリアにならない">％が100を超える・クリアにならない</h2>
+        <p>穴埋め③が書けているか確認しよう。<code>BGM_SEC</code> を5にして試したあと、45に戻し忘れていないかもチェック！</p>
+        <h1 id="もっとやりたい人へday6">もっとやりたい人へ（day6）</h1>
+        <p>授業はここまで！お疲れさまでした！🎉
+        day6のページには、授業では作らなかった機能の作り方を載せておくよ。</p>
+        <ul>
+        <li>コイン（取ると枚数が増える）</li>
+        <li>ジャンプ台（踏むと大ジャンプ）</li>
+        <li>効果音（ジャンプやミスのときに音が鳴る）</li>
+        </ul>
+        <p>家でもゲーム作りを続けたい人は、ぜひ挑戦してみてね。</p>
+    </div>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
