@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>day6 ゲームを作ろう③ コイン・ジャンプ台・効果音</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+</head>
+
+<body for="html-export" data-header-base-path="../">
+    <div id="pagetop"></div>
+    <div class="crossnote markdown-preview">
+        <h1 id="maintitle">day6 ゲームを作ろう③ コイン・ジャンプ台・効果音</h1>
+        <p>day5で完成したゲームに、コインとジャンプ台を追加しよう。最後に、ジャンプとミスに別々の効果音を付けて、音だけでも動きの違いがわかるようにする。</p>
+        <p>day6は自分のペースで進めるおまけの教材。①と②はコイン、③はジャンプ台、④と⑤は効果音。興味のあるところから始めてもOK。</p>
+        <h1 id="今日作るもの">今日作るもの</h1>
+        <ul>
+            <li>コインを取ると、画面上部の <code>COIN</code> が1ずつ増える</li>
+            <li>やり直すとコインが元の位置に戻り、枚数も0に戻る</li>
+            <li>黄色いジャンプ台を踏むと、タップしなくても高く跳ぶ</li>
+            <li>ジャンプしたときとミスしたときに、それぞれ違う音が鳴る</li>
+        </ul>
+        <h1 id="準備しよう">準備しよう</h1>
+        <h2 id="day5のゲームを引き継ごう">day5のゲームを引き継ごう</h2>
+        <p><a href="../geometory_dash/sample/steps/day6_start.py" download>day6_start.py をダウンロード</a></p>
+        <p><code>day6_start.py</code> を、<code>day5_start.py</code> と同じフォルダに保存しよう。day5のファイルは残しておく。</p>
+        <pre data-role="codeBlock" data-info="" class="language-text"><code>自分のプロジェクトフォルダ（名前は自由）
+├── day5_start.py
+├── day6_start.py
+├── character.pyxres
+└── bgm
+    └── sample_bgm.ogg
+</code></pre>
+        <p>day5で曲やタイトルを変えた場合は、<code>BGM_FILE</code>、<code>BGM_SEC</code>、<code>BGM_CREDIT</code>、<code>GAME_TITLE</code> の4行を自分のファイルから写そう。速さや回転の設定を変えた場合も、同じ名前の設定に値を写せば引き継げる。</p>
+        <p>別名で保存したキャラやコースを使う場合は、ファイルの最後にある <code>pyxel.load(&quot;character.pyxres&quot;)</code> のファイル名を変更する。</p>
+        <p>まずは <code>day6_start.py</code> を実行してみよう。右上に <code>COIN 0</code> が増えている。コインに触れると音が鳴り、コインが消える。枚数はまだ0のまま。</p>
+        <h2 id="スタート直後に練習用のコインとジャンプ台を置こう">スタート直後に練習用のコインとジャンプ台を置こう</h2>
+        <p>見本のコースでは、最初のコインはトゲの上にある。動作をすぐに確かめたい場合は、スタート地点の近くに練習用の部品を置いてみよう。</p>
+        <ul>
+            <li>自分の <code>.pyxres</code> をコピーし、<code>practice.pyxres</code> という名前で <code>day6_start.py</code> と同じフォルダに保存する</li>
+            <li><code>day6_start.py</code> の読み込みを <code>pyxel.load(&quot;practice.pyxres&quot;)</code> に変更する</li>
+            <li><code>practice.pyxres</code> があるフォルダで次のコマンドを実行する</li>
+        </ul>
+        <pre data-role="codeBlock" data-info="text" class="language-text"><code>pyxel edit practice.pyxres
+</code></pre>
+        <p>タイルマップエディタでタイルマップ0を開く。イメージバンク1の一番上にある黄色い丸がコイン、平たい黄色の板がジャンプ台。どちらも <strong>2×2マスまとめて</strong> 選ぶ。</p>
+        <p>左端から16ピクセルずつ区切って考えると、キャラは左から4番目にいる。下の図のように、地面のすぐ上にコインを2枚、その先にジャンプ台を1つ置いて保存しよう。</p>
+        <pre data-role="codeBlock" data-info="text" class="language-text"><code>左端 →                         進む方向 →
+...P..C..C..J...
+################
+</code></pre>
+        <p><code>P</code> はキャラの開始位置、<code>C</code> はコイン、<code>J</code> はジャンプ台、<code>#</code> は地面。図の1文字がエディタの2×2マスにあたる。<code>P</code> の位置には何も置かなくていい。</p>
+        <p>ゲームを再実行し、スタート後はタップせずに走ってみよう。コインが2枚消え、台を通過すると音が鳴れば準備完了。まだ大ジャンプはしない。</p>
+        <h1 id="day5から増えたところ">day5から増えたところ</h1>
+        <h2 id="コインの枚数と場所">コインの枚数と場所</h2>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>&quot;coins&quot;: 0,
+&quot;taken&quot;: [],
+</code></pre>
+        <p>辞書 <code>game</code> に追加した2つの項目には、それぞれ別の役割がある。</p>
+        <ul>
+            <li><code>game[&quot;coins&quot;]</code> は、今回のプレイで取ったコインの枚数</li>
+            <li><code>game[&quot;taken&quot;]</code> は、消したタイルの場所と元の絵を記録するリスト</li>
+        </ul>
+        <p>コイン1枚は8×8ピクセルのタイル4つでできている。1枚取ると <code>taken</code> に記録が4つ増えるので、リストの長さをそのまま枚数には使えない。</p>
+        <h2 id="新しく使う部品と関数">新しく使う部品と関数</h2>
+        <ul>
+            <li><code>COIN</code> はコインの番号。キャラが触れると <code>take_coin(px, py)</code> が呼ばれる</li>
+            <li><code>PAD</code> はジャンプ台の番号。<code>part_at(px, py)</code> で足元の部品を調べる</li>
+            <li><code>pyxel.play(1, ...)</code> はチャンネル1で効果音を鳴らす。BGMはday5と同じチャンネル0を使う</li>
+        </ul>
+        <p>ここからは、<code>↓↓↓ ここに書く</code> と <code>↑↑↑ ここまで</code> の間に行を追加する。見出しの行番号は①から順番に答えのとおりに書いた場合の目安。位置がずれたら、<code>穴埋め③</code> のように番号を付けて検索しよう。</p>
+        <h1 id="穴埋め①-コインを数えよう">穴埋め①　コインを数えよう（127行目あたり　take_coin()関数の中）</h1>
+        <p><code>take_coin()</code> は、触れたコインの絵を4マス分消してから効果音を鳴らす。絵を消し終わったところで、<code>game[&quot;coins&quot;]</code> に1を足そう。</p>
+        <p>day5の穴埋め①で挑戦回数を増やしたときと同じ書き方が使える。4マスを消す <code>for</code> の外側に書くのがポイント。すぐ下の <code>pyxel.play</code> と字下げをそろえよう。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>    # ↓↓↓ ここに書く（穴埋め①）↓↓↓
+    game[&quot;coins&quot;] = game[&quot;coins&quot;] + 1
+    # ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <ul>
+            <li>最初の1枚で <code>COIN 1</code>、次の1枚で <code>COIN 2</code> になる</li>
+            <li>そのままミスしてやり直すと、コインの絵は戻るのに枚数は前のまま残る</li>
+        </ul>
+        <h1 id="穴埋め②-やり直したら枚数を戻そう">穴埋め②　やり直したら枚数を戻そう（150行目あたり　start_play()関数の中）</h1>
+        <p><code>start_play()</code> の最初で、<code>taken</code> に記録したタイルを元に戻している。これでコインの絵は復活する。残っているのは枚数のリセット。</p>
+        <p>同じ関数の中で、進み具合を0に戻している行を探そう。<code>&quot;progress&quot;</code> の代わりに、どのキーを使えばいいだろう？</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>    # ↓↓↓ ここに書く（穴埋め②）↓↓↓
+    game[&quot;coins&quot;] = 0
+    # ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>コインを取ってからミスし、再スタート直後の表示を確認しよう。<code>TRY</code> は1増え、<code>COIN</code> は0に戻る。同じコインをもう一度取って <code>COIN 1</code> になれば完成。</p>
+        <h1 id="穴埋め③-ジャンプ台で高く跳ぼう">穴埋め③　ジャンプ台で高く跳ぼう（246行目あたり　update_play()関数の中）</h1>
+        <p>普通のジャンプでは、地面にいるときにタップすると次の2行が実行される。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>player[&quot;speed_y&quot;] = -JUMP_POWER
+player[&quot;on_ground&quot;] = False
+</code></pre>
+        <p>画面では下に行くほどy座標が大きくなる。上に跳ぶには、縦の速さをマイナスにする。2行目は、地面から離れたことを記録する処理。</p>
+        <p>ジャンプ台では、普通のジャンプの強さ <code>JUMP_POWER</code>（11）を、<code>PAD_POWER</code>（14）に置き換える。足元が台かどうかを調べる <code>if</code> はすでにあるので、その中に2行を書き足そう。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>        # ↓↓↓ ここに書く（穴埋め③）↓↓↓
+        player[&quot;speed_y&quot;] = -PAD_POWER
+        player[&quot;on_ground&quot;] = False
+        # ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <ul>
+            <li>手前でタップせずに台まで走ると、自動で大ジャンプする</li>
+            <li>普通のジャンプと比べて、最高点が高く、着地する位置も遠くなる</li>
+        </ul>
+        <h3 id="上昇中にもう一度跳ばないのはなぜ？">上昇中にもう一度跳ばないのはなぜ？</h3>
+        <p>台に触れた直後は、まだ足元が台と重なっていることがある。そこで <code>player[&quot;speed_y&quot;] &gt;= 0</code> を条件に加え、上昇中は台の判定をしないようにしている。</p>
+        <h1 id="穴埋め④-ジャンプに音を付けよう">穴埋め④　ジャンプに音を付けよう（193行目あたり　update_play()関数の中）</h1>
+        <p>ジャンプ台で鳴っていた音の正体は、この1行。</p>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>pyxel.play(1, &quot;T240 @1 V60 O4 L32 C E G &gt;C&quot;)
+</code></pre>
+        <p>最初の <code>1</code> は音を鳴らすチャンネル。引用符の中は、音の高さや長さを文字で書いた楽譜。最後の <code>C E G &gt;C</code> は「ド・ミ・ソ・高いド」を表す。</p>
+        <p>普通のジャンプには短い「ド・ソ」を使ってみよう。ジャンプ台の音を参考に、引用符の中を「T240 @1 V50 O5 L32 C G」に変更する。<code>if player[&quot;on_ground&quot;] and tapped():</code> の中で、<code>player[&quot;on_ground&quot;] = False</code> と字下げをそろえる。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>        # ↓↓↓ ここに書く（穴埋め④）↓↓↓
+        pyxel.play(1, &quot;T240 @1 V50 O5 L32 C G&quot;)
+        # ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>地面でタップした瞬間に1回だけ音が鳴り、BGMも流れ続けるか確認しよう。空中でタップしても、もう一度ジャンプ音は鳴らない。</p>
+        <h1 id="穴埋め⑤-ミスしたときに音を鳴らそう">穴埋め⑤　ミスしたときに音を鳴らそう（164行目あたり　miss()関数の中）</h1>
+        <p><code>miss()</code> では、<code>pyxel.stop(0)</code> でBGMを止めている。その直後に、低い音を2つ続けて鳴らしてみよう。</p>
+        <p>④と同じチャンネル1を使う。今度の楽譜は <code>&quot;T120 @3 V100 O3 L8 C &lt;C&quot;</code>。<code>&lt;C</code> は1オクターブ低いドを表す。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code>    # ↓↓↓ ここに書く（穴埋め⑤）↓↓↓
+    pyxel.play(1, &quot;T120 @3 V100 O3 L8 C &lt;C&quot;)
+    # ↑↑↑ ここまで ↑↑↑
+</code></pre>
+        </details>
+        <p>トゲに当たるとBGMが止まり、ミスの音が鳴る。やり直したときに、曲が最初から流れることも確かめよう。</p>
+        <h1 id="自分のゲームにアレンジしよう">自分のゲームにアレンジしよう</h1>
+        <h2 id="音を変えてみよう">音を変えてみよう</h2>
+        <p>④の楽譜の最後だけを <code>C G</code> から <code>G C</code> に変えて、跳んだときの印象を比べてみよう。次に <code>L32</code> を <code>L16</code> にすると、1音の長さが2倍になる。</p>
+        <h2 id="コインの位置でジャンプのタイミングを伝えよう">コインの位置でジャンプのタイミングを伝えよう</h2>
+        <p>練習用のファイルを使った場合は、<code>pyxel.load()</code> を自分のファイル名に戻そう。コースを編集する前にコピーを残しておくと、配置を試しやすい。</p>
+        <p>ジャンプ台で跳んだとき、キャラが一番高くなる場所はどこだろう？　そこにコインを置いて、タップせずに取れるか試してみよう。取れなければ、コインを左右か上下に少しずつ移動する。</p>
+        <p>最後に、曲が終わるまで走り切って、クリア画面に <code>COIN</code> と <code>TRY</code> が表示されるか確認しよう。</p>
+        <h1 id="うまく動かないときは">うまく動かないときは</h1>
+        <h2 id="コイン1枚で数字が4増える">コイン1枚で数字が4増える</h2>
+        <p>①の行が内側の <code>for</code> に入っていると、タイルを1マス消すたびに枚数が増える。<code>pyxel.play</code> と同じ位置まで字下げを戻そう。</p>
+        <h2 id="台の音は鳴るのに跳べない">台の音は鳴るのに跳べない</h2>
+        <p>③の <code>-PAD_POWER</code> のマイナスを確認しよう。プラスのままだと下向きに速度が付く。</p>
+        <h2 id="ジャンプすると曲が止まる">ジャンプすると曲が止まる</h2>
+        <p>④の <code>pyxel.play</code> の最初の数字が <code>0</code> だと、BGMと同じチャンネルを使ってしまう。効果音は <code>1</code> に変更する。</p>
+        <h2 id="自分で置いた部品が反応しない">自分で置いた部品が反応しない</h2>
+        <p>編集したファイル名と <code>pyxel.load()</code> のファイル名が一致しているか確認しよう。次に、イメージバンク1から部品を2×2マスで選び、保存してからゲームを再実行する。</p>
+        <h1 id="完成版と見比べよう">完成版と見比べよう</h1>
+        <p><a href="../geometory_dash/sample/steps/day6_goal.py" download>day6_goal.py をダウンロード</a></p>
+        <p>完成版を <code>day6_start.py</code> と同じフォルダに保存すると、見本の設定で動きを確認できる。自分のコードと比べるときは、同じ番号の穴埋めを探して、字下げや記号の違いに注目しよう。</p>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
