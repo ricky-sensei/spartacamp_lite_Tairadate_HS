@@ -15,6 +15,7 @@
 <body for="html-export" data-header-base-path="../">
     <div id="pagetop"></div>
     <div class="crossnote markdown-preview">
+        <p><img class="img_top" src="img/day6_final_demo_top.gif" alt="コインを2枚取り、ジャンプ台でトゲを越えてクリアする5秒のデモ"></p>
         <h1 id="maintitle">day6 ゲームを作ろう③ コイン・ジャンプ台・効果音</h1>
         <p>day5で完成したゲームに、コインとジャンプ台を追加しよう。最後に、ジャンプとミスに別々の効果音を付けて、音だけでも動きの違いがわかるようにする。</p>
         <p>day6は自分のペースで進めるおまけの教材。①と②はコイン、③はジャンプ台、④と⑤は効果音。興味のあるところから始めてもOK。</p>
@@ -84,6 +85,7 @@
     # ↑↑↑ ここまで ↑↑↑
 </code></pre>
         </details>
+        <p><img class="img_big" src="img/day6_hole1_coin_big.gif" alt="コインを2枚取ってミスし、再スタートしてもCOIN 2のまま残る様子"></p>
         <ul>
             <li>最初の1枚で <code>COIN 1</code>、次の1枚で <code>COIN 2</code> になる</li>
             <li>そのままミスしてやり直すと、コインの絵は戻るのに枚数は前のまま残る</li>
@@ -98,6 +100,7 @@
     # ↑↑↑ ここまで ↑↑↑
 </code></pre>
         </details>
+        <p><img class="img_big" src="img/day6_hole2_reset_big.gif" alt="再スタートでCOIN 0に戻り、同じコインをもう一度取って枚数が増える様子"></p>
         <p>コインを取ってからミスし、再スタート直後の表示を確認しよう。<code>TRY</code> は1増え、<code>COIN</code> は0に戻る。同じコインをもう一度取って <code>COIN 1</code> になれば完成。</p>
         <h1 id="穴埋め③-ジャンプ台で高く跳ぼう">穴埋め③　ジャンプ台で高く跳ぼう（246行目あたり　update_play()関数の中）</h1>
         <p>普通のジャンプでは、地面にいるときにタップすると次の2行が実行される。</p>
@@ -114,6 +117,7 @@ player[&quot;on_ground&quot;] = False
         # ↑↑↑ ここまで ↑↑↑
 </code></pre>
         </details>
+        <p><img class="img_big" src="img/day6_hole3_pad_big.gif" alt="黄色いジャンプ台を踏み、自動で高く跳んでトゲを越える様子"></p>
         <ul>
             <li>手前でタップせずに台まで走ると、自動で大ジャンプする</li>
             <li>普通のジャンプと比べて、最高点が高く、着地する位置も遠くなる</li>
@@ -133,7 +137,9 @@ player[&quot;on_ground&quot;] = False
         # ↑↑↑ ここまで ↑↑↑
 </code></pre>
         </details>
-        <p>地面でタップした瞬間に1回だけ音が鳴り、BGMも流れ続けるか確認しよう。空中でタップしても、もう一度ジャンプ音は鳴らない。</p>
+        <p><img class="img_big" src="img/day6_hole4_jump_big.gif" alt="通常のジャンプでトゲを2回跳び越える様子"></p>
+        <p>このGIFは無音。ゲームを実行して、キャラが地面を離れる瞬間に「ド・ソ」と鳴るか聴いてみよう。</p>
+        <p>ジャンプ中もBGMが流れ続けるか、空中でもう一度タップしてもジャンプ音が鳴らないかを確認しよう。</p>
         <h1 id="穴埋め⑤-ミスしたときに音を鳴らそう">穴埋め⑤　ミスしたときに音を鳴らそう（164行目あたり　miss()関数の中）</h1>
         <p><code>miss()</code> では、<code>pyxel.stop(0)</code> でBGMを止めている。その直後に、低い音を2つ続けて鳴らしてみよう。</p>
         <p>④と同じチャンネル1を使う。今度の楽譜は <code>&quot;T120 @3 V100 O3 L8 C &lt;C&quot;</code>。<code>&lt;C</code> は1オクターブ低いドを表す。</p>
@@ -144,7 +150,9 @@ player[&quot;on_ground&quot;] = False
     # ↑↑↑ ここまで ↑↑↑
 </code></pre>
         </details>
-        <p>トゲに当たるとBGMが止まり、ミスの音が鳴る。やり直したときに、曲が最初から流れることも確かめよう。</p>
+        <p><img class="img_big" src="img/day6_hole5_miss_big.gif" alt="トゲに当たり、TAP to TRY AGAINと表示されたあとに再スタートする様子"></p>
+        <p>このGIFは無音。ゲームを実行して、「TAP to TRY AGAIN」が出る瞬間に低い音が2つ鳴るか聴いてみよう。</p>
+        <p>ミスしたときにBGMが止まり、やり直すと曲が最初から流れることも確かめよう。</p>
         <h1 id="自分のゲームにアレンジしよう">自分のゲームにアレンジしよう</h1>
         <h2 id="音を変えてみよう">音を変えてみよう</h2>
         <p>④の楽譜の最後だけを <code>C G</code> から <code>G C</code> に変えて、跳んだときの印象を比べてみよう。次に <code>L32</code> を <code>L16</code> にすると、1音の長さが2倍になる。</p>
