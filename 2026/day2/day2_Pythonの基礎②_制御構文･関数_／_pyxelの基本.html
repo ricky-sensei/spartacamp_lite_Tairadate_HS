@@ -32,13 +32,13 @@
 　　「暖房オン」とprint
 どっちでもなかったとき
 　　「電源オフ」とprint
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
 
         <h2 id="if--もし〜なら">if = 「もし〜なら」</h2>
         <p>ifを使った条件分岐の書き方はこんな感じ</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>if 条件:
     やりたいこと
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>今回の場合、この「条件」のところに「室内温度が　２５度以上だったら」などの条件が入るわけだけど、その部分をどう書くかが問題。</p>
         <p>「２５」という指定された数字と、実際の室内温度を比較する必要がある。</p>
 
@@ -89,7 +89,7 @@ if room_temp &gt;= 25:
         <pre data-role="codeBlock" data-info="" class="language-text"><code>①室内温度が２５度以上
 ②室内温度が１０度以下
 ③　①②以外（１０度より高く、２５度未満）
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>の３つ</p>
         <p><code>elif</code> は、条件分岐のなかにいくつでも追加できる。２つめ、３つ目の条件を追加するときに追加するやつ<br>
             <code>else</code> は、その上にあるどの条件にも合致しないときに実行する処理を書くときにつかうやつ。他の２つと違ってこの場合は条件を書く必要がない</p>
@@ -134,7 +134,7 @@ print("LINEを送信")
 print("LINEを送信")
 ・・・
 # これを１００人分繰り返す
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
 
         <h2 id="for--〜回くりかえす">for = 「〜回くりかえす」</h2>
         <p>こんな感じで、<strong>回数が決まっている</strong>（今回は１００回）繰り返しは、pythonではこう書きます。</p>
@@ -156,7 +156,7 @@ print("LINEを送信")
 3
 ...(省略)
 9
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>range(10)とすると、０から９までの数字データのかたまり（配列といいます）が入って、for文といっしょに使うことで、処理中にその塊に入っているデータに順番にアクセスしていく感じ。０から９だから、全部で１０回の繰り返しになる、てこと。iという文字に、繰り返しごとにデータが順番に入っていく感じ。ここの文字は別にiである必要はなくて、自由に名前をつけられる。</p>
             <p>配列には他にも「リスト」などの種類があって、こっちは数字だけじゃなくて文字も扱える。<br>
                 配列を使った繰り返しの例はこんな感じ</p>
@@ -169,7 +169,7 @@ for teacher in teacher_list:
 オッキーかっこいい
 ガッキーかっこいい
 グッチーかっこいい
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
 
         <h1 id="3-制御構文③-while-〜の間くりかえす">3. 制御構文③: <code>while(ワイル)</code> 〜の間くりかえす (条件指定の繰り返し)</h1>
@@ -202,7 +202,7 @@ print(ricky == "かっこいい")
 </code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>実行結果</p>
             <pre data-role="codeBlock" data-info="" class="language-text"><code>True
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>True : 正しい<br>
                 pythonも認めざるを得ないかっこよさ。</p>
             <p>冗談はさておき、これは <code>ricky という変数と "かっこいい" という文字データは同じ</code> という条件が「正しい」ので、Trueという結果が返ってきている感じ。</p>
@@ -212,12 +212,12 @@ print(ricky == "ブサイク")
 </code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>コレを実行してみると</p>
             <pre data-role="codeBlock" data-info="" class="language-text"><code>False
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>という結果がでます。(False=フォルス:間違い)</p>
             <p>今まで出てきたif文やwhile文は、「条件」が「TrueかFalseか」を判定しているわけ。例えば</p>
             <pre data-role="codeBlock" data-info="python" class="language-python python"><code>if ricky == "イケメン":
     print("わかるー")
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>というif文は、<code>ricky == "イケメン"</code>という条件がTrueのときに「わかるー」とprintする、という感じになる。ちなみに、パソコン内部的にはTrueは1、Falseは0として扱われるので、最初に出てきた「パソコンは0と1だけでデータを処理している」っていう話とつながってきたりする。試しにこのコードを実行すると、「おんなじ!」と出力される。</p>
             <pre data-role="codeBlock" data-info="python" class="language-python python"><code>if (True == 1):
     print("おんなじ!")
@@ -257,7 +257,7 @@ print(kikorino_izumi())
         <pre data-role="codeBlock" data-info="" class="language-text"><code>あなたにはこちらのきれいなジャイアンをあげましょう
 あなたにはこちらのきれいなジャイアンをあげましょう
 あなたにはこちらのきれいなジャイアンをあげましょう
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
 
         <h2 id="パターン②引数を使うパターン">パターン②：引数を使うパターン</h2>
         <p>でもちょとまって。これだと、スネ夫を落とそうが、のび太を落とそうが、関係無しにきれいなジャイアンが出てきてしまう。ホントはスネ夫を落としたらきれいなスネ夫、のび太を落としたらきれいなのび太が出てきてほしい。</p>
@@ -334,10 +334,10 @@ print(goodmorning(name))
         <p>ヒント①<br>
             input関数を使って時間を入力して取得できるようにしても、こんなかんじのエラーがでる。</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>TypeError: '&gt;=' not supported between instances of 'str' and 'int'
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>input関数を使って返ってくるデータは常に「文字」なので、数字に変換してあげる必要がある。</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>int(数字に変更したい文字)
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>ヒント②<br>
             時間によって挨拶の内容を変える　＝　「もし」時間が◯時から◯時の間だったら・・・</p>
         <details>
@@ -363,10 +363,10 @@ print(goodmorning(name, hour))
         <p>実行例↓</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>泉に落とすキャラクターは？：きたないジャイアン
 あなたにはこちらのきれいなジャイアンをあげましょう
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>泉に落とすキャラクターは？：のび太
 泉からは何も出てこなかった
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
 
         <h3 id="関数の設計を考える-2">関数の設計を考える</h3>
         <table>
@@ -417,13 +417,13 @@ print(kikorino_izumi(character))
 あなたが落としたのはこのきれいなジャイアンですか？（はい / いいえ）：いいえ
 それとも、このきたないジャイアンですか？（はい / いいえ）：はい
 正直者のあなたには、きれいなジャイアンをあげましょう
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p>実行例（うそをついた場合）↓</p>
             <pre data-role="codeBlock" data-info="" class="language-text"><code>泉に落とすキャラクターは？：ジャイアン
 あなたが落としたのはこのきれいなジャイアンですか？（はい / いいえ）：はい
 それとも、このきたないジャイアンですか？（はい / いいえ）：いいえ
 うそつきには何もあげません
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
             <p><code>and</code> は「〜かつ〜」という意味で、両方の条件がTrueのときだけ、全体がTrueになる。</p>
         </details>
 

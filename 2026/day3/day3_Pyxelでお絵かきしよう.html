@@ -80,7 +80,7 @@ pyxel.show()
         <p>このinit関数は、pyxelを使うときに必ず書かなくちゃいけないやつなんだけど、第一引数、第二引数の数字が何を意味しているか、想像できるかな？そう、画面の大きさを指定しているんだよね。<br />
             つまりこの関数は</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>pyxel.init(画面の横幅, 画面の縦幅, title=&quot;ゲームのタイトル&quot;)
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>って感じ。</p>
         <h3 id="参考アスペクト比について">参考：アスペクト比について</h3>
         <p>みんなが遊んでるゲーム機やモニターの画面って、正方形じゃないよね。大体の画面は横長にできていて、その横：縦の比率は４：３や１６：９が多い。この比率をアスペクト比っていうんだけど、将来YouTuberになって動画編集をしたかったり、開発したゲームをみんなに遊んでもらいたい、ってなったときに、間違ったアスペクト比で作ってしまうと、ゲームの端っこのアイテムが表示されなかったりして、思わぬところでうまくいかなかったりするから、今のうちから意識しとくといいかも！</p>
@@ -158,7 +158,7 @@ pyxel.show()
         <p>以下の条件で描画してみよう。必要な計算はすべてpythonで計算する（自分で計算しない）こと。</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>画面の端から１０ずつ離れたところから、画面の中心に向かって線を引く
 画面サイズは160 x 120
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p><img class="img_big" src="img/image_22_big.png" alt="練習問題⑦の完成図"></p>
         <details>
             <summary>ヒント</summary>
@@ -167,7 +167,7 @@ pyxel.show()
         <h2 id="練習問題8">練習問題⑧</h2>
         <p>以下の図形を描画してみよう</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>中心に２０ｘ２０の正方形の枠を書いて、そこから２ピクセルずつ上下左右に大きい正方形を4つ描く。
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p><img class="img_big" src="img/image-23_big.png" alt="練習問題⑧の完成図"></p>
         <details>
             <summary>ヒント</summary>
@@ -185,10 +185,10 @@ pyxel.show()
         <p>pyxel editorを使うためには、pyxres(パイグレス。。。って読むと思うｗ)という拡張子のファイルを作る必要があるよ。このpyxresファイルには、作成した音楽や画像の情報が入っていて、使いたいときにそれぞれのファイル名を指定して、その中の画像の１番、効果音の２番を使う！というように指定するよ。</p>
         <p>以下のコマンドで、指定したファイル名をもとにpyxel editorを開くよ。pyxresファイルがまだ作成されていない場合は、指定した場所（パス）に自動でpyxresファイルが作成されるよ。</p>
         <pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>pyxel edit ＜指定のパス＞
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>今回はcharacterというファイル名にしよう</p>
         <pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>pyxel edit character
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <h2 id="pyxel-editorの画面について">pyxel editorの画面について</h2>
         <p>pyxel editorには次の４つの機能があるよ</p>
         <table>

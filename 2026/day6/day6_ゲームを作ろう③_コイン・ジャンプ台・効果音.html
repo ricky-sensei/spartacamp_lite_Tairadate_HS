@@ -36,7 +36,7 @@
 ├── character.pyxres
 └── bgm
     └── sample_bgm.ogg
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>day5で曲やタイトルを変えた場合は、<code>BGM_FILE</code>、<code>BGM_SEC</code>、<code>BGM_CREDIT</code>、<code>GAME_TITLE</code> の4行を自分のファイルから写そう。速さや回転の設定を変えた場合も、同じ名前の設定に値を写せば引き継げる。</p>
         <p>別名で保存したキャラやコースを使う場合は、ファイルの最後にある <code>pyxel.load(&quot;character.pyxres&quot;)</code> のファイル名を変更する。</p>
         <p>まずは <code>day6_start.py</code> を実行してみよう。右上に <code>COIN 0</code> が増えている。コインに触れると音が鳴り、コインが消える。枚数はまだ0のまま。</p>
@@ -48,20 +48,20 @@
             <li><code>practice.pyxres</code> があるフォルダで次のコマンドを実行する</li>
         </ul>
         <pre data-role="codeBlock" data-info="text" class="language-text"><code>pyxel edit practice.pyxres
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>タイルマップエディタでタイルマップ0を開く。イメージバンク1の一番上にある黄色い丸がコイン、平たい黄色の板がジャンプ台。どちらも <strong>2×2マスまとめて</strong> 選ぶ。</p>
         <p>左端から16ピクセルずつ区切って考えると、キャラは左から4番目にいる。下の図のように、地面のすぐ上にコインを2枚、その先にジャンプ台を1つ置いて保存しよう。</p>
         <pre data-role="codeBlock" data-info="text" class="language-text"><code>左端 →                         進む方向 →
 ...P..C..C..J...
 ################
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p><code>P</code> はキャラの開始位置、<code>C</code> はコイン、<code>J</code> はジャンプ台、<code>#</code> は地面。図の1文字がエディタの2×2マスにあたる。<code>P</code> の位置には何も置かなくていい。</p>
         <p>ゲームを再実行し、スタート後はタップせずに走ってみよう。コインが2枚消え、台を通過すると音が鳴れば準備完了。まだ大ジャンプはしない。</p>
         <h1 id="day5から増えたところ">day5から増えたところ</h1>
         <h2 id="コインの枚数と場所">コインの枚数と場所</h2>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>&quot;coins&quot;: 0,
 &quot;taken&quot;: [],
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>辞書 <code>game</code> に追加した2つの項目には、それぞれ別の役割がある。</p>
         <ul>
             <li><code>game[&quot;coins&quot;]</code> は、今回のプレイで取ったコインの枚数</li>
@@ -83,7 +83,7 @@
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>    # ↓↓↓ ここに書く（穴埋め①）↓↓↓
     game[&quot;coins&quot;] = game[&quot;coins&quot;] + 1
     # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p><img class="img_big" src="img/day6_hole1_coin_big.gif" alt="コインを2枚取ってミスし、再スタートしてもCOIN 2のまま残る様子"></p>
         <ul>
@@ -98,7 +98,7 @@
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>    # ↓↓↓ ここに書く（穴埋め②）↓↓↓
     game[&quot;coins&quot;] = 0
     # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p><img class="img_big" src="img/day6_hole2_reset_big.gif" alt="再スタートでCOIN 0に戻り、同じコインをもう一度取って枚数が増える様子"></p>
         <p>コインを取ってからミスし、再スタート直後の表示を確認しよう。<code>TRY</code> は1増え、<code>COIN</code> は0に戻る。同じコインをもう一度取って <code>COIN 1</code> になれば完成。</p>
@@ -106,7 +106,7 @@
         <p>普通のジャンプでは、地面にいるときにタップすると次の2行が実行される。</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>player[&quot;speed_y&quot;] = -JUMP_POWER
 player[&quot;on_ground&quot;] = False
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>画面では下に行くほどy座標が大きくなる。上に跳ぶには、縦の速さをマイナスにする。2行目は、地面から離れたことを記録する処理。</p>
         <p>ジャンプ台では、普通のジャンプの強さ <code>JUMP_POWER</code>（11）を、<code>PAD_POWER</code>（14）に置き換える。足元が台かどうかを調べる <code>if</code> はすでにあるので、その中に2行を書き足そう。</p>
         <details>
@@ -115,7 +115,7 @@ player[&quot;on_ground&quot;] = False
         player[&quot;speed_y&quot;] = -PAD_POWER
         player[&quot;on_ground&quot;] = False
         # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p><img class="img_big" src="img/day6_hole3_pad_big.gif" alt="黄色いジャンプ台を踏み、自動で高く跳んでトゲを越える様子"></p>
         <ul>
@@ -127,15 +127,32 @@ player[&quot;on_ground&quot;] = False
         <h1 id="穴埋め④-ジャンプに音を付けよう">穴埋め④　ジャンプに音を付けよう（193行目あたり　update_play()関数の中）</h1>
         <p>ジャンプ台で鳴っていた音の正体は、この1行。</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>pyxel.play(1, &quot;T240 @1 V60 O4 L32 C E G &gt;C&quot;)
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>最初の <code>1</code> は音を鳴らすチャンネル。引用符の中は、音の高さや長さを文字で書いた楽譜。最後の <code>C E G &gt;C</code> は「ド・ミ・ソ・高いド」を表す。</p>
+        <details>
+        <summary>解説：T240 @1 V60 O4 L32 C E G &gt;C の読み方</summary>
+        <p>音楽を文字で表す書き方を MML（Music Macro Language）と呼ぶ。左から順に読むと、最初の5つで音の設定を決め、続く4音で「ド・ミ・ソ・高いド」と駆け上がる。</p>
+        <table>
+        <thead><tr><th>記号</th><th>役割</th><th>意味</th></tr></thead>
+        <tbody>
+        <tr><td><code>T240</code></td><td>テンポ</td><td>1分間に四分音符を240回刻む速さ。T120 にするとテンポは半分になる。</td></tr>
+        <tr><td><code>@1</code></td><td>音色</td><td>1番の音色（矩形波）を使う。レトロゲームでよく聴く、ピコピコした音。</td></tr>
+        <tr><td><code>V60</code></td><td>音量</td><td>0〜127の範囲で音量を60に設定する。数字が大きいほど音が大きくなる。</td></tr>
+        <tr><td><code>O4</code></td><td>音の高さ</td><td>オクターブを4に設定する。O5 にすると同じメロディーが1オクターブ高くなる。</td></tr>
+        <tr><td><code>L32</code></td><td>音の長さ</td><td>1音ずつを32分音符で演奏する。L16 にすると、1音の長さは2倍になる。</td></tr>
+        <tr><td><code>C E G</code></td><td>音名</td><td>ド・ミ・ソを順番に鳴らす。ドレミファソラシは C D E F G A B で表す。</td></tr>
+        <tr><td><code>&gt;C</code></td><td>高いド</td><td>「&gt;」で1オクターブ上げてからドを鳴らす。ここでは最初のドが O4、最後のドが O5 になる。</td></tr>
+        </tbody>
+        </table>
+        <p>この4音は合わせて約0.125秒。速くて聴き分けにくいときは、ジャンプ台の音の <code>L32</code> だけを <code>L4</code> に変えてみよう。4音でちょうど1秒になり、音が上がっていく様子を聴き取りやすくなる。</p>
+        </details>
         <p>普通のジャンプには短い「ド・ソ」を使ってみよう。ジャンプ台の音を参考に、引用符の中を「T240 @1 V50 O5 L32 C G」に変更する。<code>if player[&quot;on_ground&quot;] and tapped():</code> の中で、<code>player[&quot;on_ground&quot;] = False</code> と字下げをそろえる。</p>
         <details>
         <summary>答え</summary>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>        # ↓↓↓ ここに書く（穴埋め④）↓↓↓
         pyxel.play(1, &quot;T240 @1 V50 O5 L32 C G&quot;)
         # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p><img class="img_big" src="img/day6_hole4_jump_big.gif" alt="通常のジャンプでトゲを2回跳び越える様子"></p>
         <p>このGIFは無音。ゲームを実行して、キャラが地面を離れる瞬間に「ド・ソ」と鳴るか聴いてみよう。</p>
@@ -148,7 +165,7 @@ player[&quot;on_ground&quot;] = False
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>    # ↓↓↓ ここに書く（穴埋め⑤）↓↓↓
     pyxel.play(1, &quot;T120 @3 V100 O3 L8 C &lt;C&quot;)
     # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p><img class="img_big" src="img/day6_hole5_miss_big.gif" alt="トゲに当たり、TAP to TRY AGAINと表示されたあとに再スタートする様子"></p>
         <p>このGIFは無音。ゲームを実行して、「TAP to TRY AGAIN」が出る瞬間に低い音が2つ鳴るか聴いてみよう。</p>
@@ -170,8 +187,349 @@ player[&quot;on_ground&quot;] = False
         <h2 id="自分で置いた部品が反応しない">自分で置いた部品が反応しない</h2>
         <p>編集したファイル名と <code>pyxel.load()</code> のファイル名が一致しているか確認しよう。次に、イメージバンク1から部品を2×2マスで選び、保存してからゲームを再実行する。</p>
         <h1 id="完成版と見比べよう">完成版と見比べよう</h1>
-        <p><a href="../geometory_dash/sample/steps/day6_goal.py" download>day6_goal.py をダウンロード</a></p>
-        <p>完成版を <code>day6_start.py</code> と同じフォルダに保存すると、見本の設定で動きを確認できる。自分のコードと比べるときは、同じ番号の穴埋めを探して、字下げや記号の違いに注目しよう。</p>
+        <p>「答え」を開くと、完成版のコード全体を確認できる。自分のコードと同じ番号の穴埋めを探して、字下げや記号の違いに注目しよう。</p>
+        <details>
+        <summary>答え</summary>
+        <pre data-role="codeBlock" data-info="python" class="language-python python"><code># day6 自主学習用（コイン・ジャンプ台・効果音）
+# ★穴埋め①〜⑤を番号順に進めよう。1つ書いたら保存して動作を確認。
+
+import pyxel
+
+# ==================================================
+# ここを書き換えると、自分のゲームにできる
+# ==================================================
+BGM_FILE = &quot;bgm/sample_bgm.ogg&quot;  # 曲のファイル（OGG）
+BGM_SEC = 45  # 曲の長さ（秒）。曲が終わったらゴール
+BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
+GAME_TITLE = &quot;RICKYMAN DASH&quot;  # ゲームの名前
+
+# ==================================================
+# ゲームの設定
+# ==================================================
+SCREEN_W = 256  # 画面の横幅（16マス）
+SCREEN_H = 144  # 画面の縦幅（9マス）
+FPS = 30  # 1秒間に何回 update と draw をするか
+
+SPEED = 3  # キャラが1回のupdateで右に進む量
+SPIN = 9  # 空中で1回の更新ごとに回る角度
+JUMP_POWER = 11  # ジャンプの強さ
+PAD_POWER = 14  # ジャンプ台で跳ぶ強さ
+GRAVITY = 1  # 1回のupdateで落ちる速さが増える量
+MAX_FALL = 10  # 落ちる速さの上限
+PLAYER_SCREEN_X = 48  # キャラを表示する画面上のx座標（キャラの代わりに画面が動く）
+START_Y = 112  # スタートのときのキャラのy座標（地面の上）
+
+# コースのタイル
+TILE_IMG = 1  # コースのタイルの絵が入っているイメージバンク
+COURSE_TILEMAPS = [0, 1, 2]  # コースに使うタイルマップ（左から順につなげる）
+TILEMAP_PX = 256 * 8  # タイルマップ1枚の横幅（ピクセル）
+
+# 部品の番号（イメージバンク1の、左から何番目の16x16の絵か）
+EMPTY = 0  # 何もない
+GROUND = 1  # 地面（上に乗れる。横や下からぶつかるとミス）
+SPIKE = 2  # トゲ（当たるとミス）
+PAD = 3  # ジャンプ台（踏むと大ジャンプ）
+COIN = 4  # コイン（取ると1枚増える）
+
+# ==================================================
+# キャラとゲームの情報
+# ==================================================
+player = {
+    &quot;x&quot;: PLAYER_SCREEN_X,  # コースの上でのx座標
+    &quot;y&quot;: START_Y,  # y座標
+    &quot;speed_y&quot;: 0,  # 縦の速さ（マイナスで上、プラスで下）
+    &quot;on_ground&quot;: True,  # 地面に乗っているか
+    &quot;angle&quot;: 0,  # 回転の角度
+}
+
+game = {
+    &quot;state&quot;: &quot;title&quot;,  # 今の画面（title / play / gameover / clear）
+    &quot;frame&quot;: 0,  # プレイを始めてから何回updateしたか
+    &quot;wait&quot;: 0,  # 画面が切り替わってから何回updateしたか
+    &quot;attempt&quot;: 0,  # 挑戦回数
+    &quot;progress&quot;: 0,  # 今回の進み具合（％）
+    &quot;best&quot;: 0,  # ベスト記録（％）
+    &quot;coins&quot;: 0,  # 今回取ったコインの枚数
+    &quot;taken&quot;: [],  # 取ったコインの場所（やり直すときにコースへ戻す）
+}
+
+
+# ==================================================
+# 便利な関数
+# ==================================================
+def tapped():
+    &quot;&quot;&quot;スペースキーか、画面のタップ（マウスのクリック）が押されたらTrue&quot;&quot;&quot;
+    return pyxel.btnp(pyxel.KEY_SPACE) or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT)
+
+
+def tile_at(px, py):
+    &quot;&quot;&quot;コース上の点（px, py）にあるタイルを調べる。
+    (部品の番号, タイルマップの番号, タイルのx, タイルのy) を返す&quot;&quot;&quot;
+    if px &lt; 0 or py &lt; 0 or py &gt;= SCREEN_H:
+        return EMPTY, 0, 0, 0
+    index = int(px) // TILEMAP_PX
+    if index &gt;= len(COURSE_TILEMAPS):
+        return EMPTY, 0, 0, 0
+    tm = COURSE_TILEMAPS[index]
+    tx = (int(px) % TILEMAP_PX) // 8
+    ty = int(py) // 8
+    u, v = pyxel.tilemaps[tm].pget(tx, ty)
+    if v &gt;= 2:
+        return EMPTY, tm, tx, ty
+    return u // 2, tm, tx, ty
+
+
+def part_at(px, py):
+    &quot;&quot;&quot;コース上の点（px, py）にある部品の番号を返す&quot;&quot;&quot;
+    return tile_at(px, py)[0]
+
+
+def hit_spike(px, py):
+    &quot;&quot;&quot;点（px, py）がトゲの三角形の中に入っていたらTrue。
+    トゲの四角い枠の角（三角形の外側）では当たらないようにして、理不尽なミスを減らす&quot;&quot;&quot;
+    part, tm, tx, ty = tile_at(px, py)
+    if part != SPIKE:
+        return False
+    u, v = pyxel.tilemaps[tm].pget(tx, ty)
+    local_x = (u % 2) * 8 + int(px) % 8  # トゲの絵の中での位置（0〜15）
+    local_y = v * 8 + int(py) % 8
+    return local_y &gt;= 6 and abs(local_x - 7.5) &lt;= (local_y - 1) * 0.5
+
+
+def ground_top(px, py):
+    &quot;&quot;&quot;点（px, py）がある地面ブロックの、一番上のy座標を返す&quot;&quot;&quot;
+    top = int(py) // 8 * 8
+    while part_at(px, top - 1) == GROUND:
+        top -= 8
+    return top
+
+
+def take_coin(px, py):
+    &quot;&quot;&quot;点（px, py）にあるコインを取る（16x16の4マスを空にして、元の絵を覚えておく）&quot;&quot;&quot;
+    part, tm, tx, ty = tile_at(px, py)
+    u, v = pyxel.tilemaps[tm].pget(tx, ty)
+    left = tx - u % 2
+    top = ty - v
+    for dy in range(2):
+        for dx in range(2):
+            old = pyxel.tilemaps[tm].pget(left + dx, top + dy)
+            game[&quot;taken&quot;].append((tm, left + dx, top + dy, old))
+            pyxel.tilemaps[tm].pset(left + dx, top + dy, (0, 0))
+    # ★穴埋め①【day5 挑戦回数】コインを取ったら、今の枚数に1を足す
+    # ↓↓↓ ここに書く（穴埋め①）↓↓↓
+    game[&quot;coins&quot;] = game[&quot;coins&quot;] + 1
+    # ↑↑↑ ここまで ↑↑↑
+    pyxel.play(1, &quot;T240 @1 V60 O6 L32 B &gt;E&quot;)
+
+
+def start_play():
+    &quot;&quot;&quot;プレイを最初から始める（曲もコースもコインも最初から）&quot;&quot;&quot;
+    for tm, tx, ty, old in game[&quot;taken&quot;]:
+        pyxel.tilemaps[tm].pset(tx, ty, old)
+    game[&quot;taken&quot;] = []
+
+    player[&quot;x&quot;] = PLAYER_SCREEN_X  # 画面の左端がコースの左端になる位置から始める
+    player[&quot;y&quot;] = START_Y
+    player[&quot;speed_y&quot;] = 0
+    player[&quot;on_ground&quot;] = True
+    player[&quot;angle&quot;] = 0
+
+    game[&quot;state&quot;] = &quot;play&quot;
+    game[&quot;frame&quot;] = 0
+    game[&quot;wait&quot;] = 0
+    game[&quot;progress&quot;] = 0
+    # ★穴埋め②【day4 再スタート】プレイを始めるたびに枚数を0に戻す
+    # ↓↓↓ ここに書く（穴埋め②）↓↓↓
+    game[&quot;coins&quot;] = 0
+    # ↑↑↑ ここまで ↑↑↑
+    game[&quot;attempt&quot;] = game[&quot;attempt&quot;] + 1
+    pyxel.play(0, 63)  # 曲を最初から流す（ループしない）
+
+
+def miss():
+    &quot;&quot;&quot;トゲなどに当たってミスしたとき&quot;&quot;&quot;
+    game[&quot;best&quot;] = max(game[&quot;best&quot;], game[&quot;progress&quot;])
+    game[&quot;state&quot;] = &quot;gameover&quot;
+    game[&quot;wait&quot;] = 0
+    pyxel.stop(0)  # 曲を止める
+    # ★穴埋め⑤【day5 音の再生】ミスしたときに効果音を鳴らす
+    # ↓↓↓ ここに書く（穴埋め⑤）↓↓↓
+    pyxel.play(1, &quot;T120 @3 V100 O3 L8 C &lt;C&quot;)
+    # ↑↑↑ ここまで ↑↑↑
+
+
+def clear():
+    &quot;&quot;&quot;曲が最後まで流れたとき（ゴール）&quot;&quot;&quot;
+    game[&quot;progress&quot;] = 100
+    game[&quot;best&quot;] = 100
+    game[&quot;state&quot;] = &quot;clear&quot;
+    game[&quot;wait&quot;] = 0
+    pyxel.stop(0)
+
+
+# ==================================================
+# update（画面ごとの処理）
+# ==================================================
+def update_play():
+    # 進み具合（曲の何％まで来たか）。曲が終わったらゴール
+    game[&quot;frame&quot;] = game[&quot;frame&quot;] + 1
+    game[&quot;progress&quot;] = min(100, game[&quot;frame&quot;] * 100 // (BGM_SEC * FPS))
+    if game[&quot;frame&quot;] &gt;= BGM_SEC * FPS:
+        clear()
+        return
+
+    # ジャンプ（地面にいるときだけ）
+    if player[&quot;on_ground&quot;] and tapped():
+        player[&quot;speed_y&quot;] = -JUMP_POWER
+        player[&quot;on_ground&quot;] = False
+        # ★穴埋め④【day5 音の再生】通常のジャンプに効果音を付ける
+        # ↓↓↓ ここに書く（穴埋め④）↓↓↓
+        pyxel.play(1, &quot;T240 @1 V50 O5 L32 C G&quot;)
+        # ↑↑↑ ここまで ↑↑↑
+
+    # 右に進む
+    player[&quot;x&quot;] = player[&quot;x&quot;] + SPEED
+    x = player[&quot;x&quot;]
+
+    # 横から地面ブロックにぶつかったらミス
+    if part_at(x + 15, player[&quot;y&quot;] + 3) == GROUND or part_at(x + 15, player[&quot;y&quot;] + 12) == GROUND:
+        miss()
+        return
+
+    # 縦に動く（重力でだんだん下向きの速さが増える）
+    player[&quot;speed_y&quot;] = min(player[&quot;speed_y&quot;] + GRAVITY, MAX_FALL)
+    player[&quot;y&quot;] = player[&quot;y&quot;] + player[&quot;speed_y&quot;]
+    y = player[&quot;y&quot;]
+
+    # 上がっている途中に、頭を地面ブロックにぶつけたらミス
+    if player[&quot;speed_y&quot;] &lt; 0 and (part_at(x + 2, y) == GROUND or part_at(x + 13, y) == GROUND):
+        miss()
+        return
+
+    # 落ちているときに足元が地面なら、地面の上に乗る
+    player[&quot;on_ground&quot;] = False
+    if player[&quot;speed_y&quot;] &gt;= 0:
+        for foot_x in [x + 2, x + 13]:
+            if part_at(foot_x, y + 16) == GROUND:
+                player[&quot;y&quot;] = ground_top(foot_x, y + 16) - 16
+                player[&quot;speed_y&quot;] = 0
+                player[&quot;on_ground&quot;] = True
+                break
+    y = player[&quot;y&quot;]
+
+    # 回転（空中では回り、着地したら90度の向きにそろえる）
+    if player[&quot;on_ground&quot;]:
+        player[&quot;angle&quot;] = round(player[&quot;angle&quot;] / 90) * 90 % 360
+    else:
+        player[&quot;angle&quot;] = player[&quot;angle&quot;] + SPIN
+
+    # 画面の下に落ちたらミス
+    if y &gt; SCREEN_H:
+        miss()
+        return
+
+    # トゲに当たったらミス（キャラの体の5か所で調べる）
+    for px, py in [(x + 4, y + 8), (x + 11, y + 8), (x + 2, y + 15), (x + 13, y + 15), (x + 8, y + 12)]:
+        if hit_spike(px, py):
+            miss()
+            return
+
+    # ジャンプ台を踏んだら大ジャンプ
+    if player[&quot;speed_y&quot;] &gt;= 0 and (part_at(x + 8, y + 15) == PAD or part_at(x + 8, y + 16) == PAD):
+        # ★穴埋め③【day4 ジャンプ】ジャンプ台の力で上向きに跳び、地面から離れる
+        # ↓↓↓ ここに書く（穴埋め③）↓↓↓
+        player[&quot;speed_y&quot;] = -PAD_POWER
+        player[&quot;on_ground&quot;] = False
+        # ↑↑↑ ここまで ↑↑↑
+        pyxel.play(1, &quot;T240 @1 V60 O4 L32 C E G &gt;C&quot;)
+
+    # コインに触れたら取る
+    for px, py in [(x + 4, y + 4), (x + 11, y + 4), (x + 4, y + 11), (x + 11, y + 11)]:
+        if part_at(px, py) == COIN:
+            take_coin(px, py)
+            break
+
+
+def update():
+    game[&quot;wait&quot;] = game[&quot;wait&quot;] + 1
+
+    if game[&quot;state&quot;] == &quot;title&quot;:
+        if tapped():
+            start_play()
+    elif game[&quot;state&quot;] == &quot;play&quot;:
+        update_play()
+    elif game[&quot;state&quot;] == &quot;gameover&quot;:
+        # ジャンプの連打ですぐに始まらないよう、少し待ってから受け付ける
+        if game[&quot;wait&quot;] &gt; 10 and tapped():
+            start_play()
+    elif game[&quot;state&quot;] == &quot;clear&quot;:
+        if game[&quot;wait&quot;] &gt; 30 and tapped():
+            game[&quot;state&quot;] = &quot;title&quot;
+            game[&quot;wait&quot;] = 0
+
+
+# ==================================================
+# draw（画面ごとの描画）
+# ==================================================
+def text_center(y, s, col):
+    &quot;&quot;&quot;文字を画面の横の真ん中に書く（文字は1文字4ピクセル）&quot;&quot;&quot;
+    pyxel.text((SCREEN_W - len(s) * 4) // 2, y, s, col)
+
+
+def draw_course():
+    &quot;&quot;&quot;コースとキャラを描く。キャラは画面の同じ場所にいて、コースの方を左に動かす&quot;&quot;&quot;
+    camera_x = player[&quot;x&quot;] - PLAYER_SCREEN_X
+    for i, tm in enumerate(COURSE_TILEMAPS):
+        pyxel.bltm(i * TILEMAP_PX - camera_x, 0, tm, 0, 0, TILEMAP_PX, SCREEN_H, 0)
+    pyxel.blt(PLAYER_SCREEN_X, player[&quot;y&quot;], 0, 0, 0, 16, 16, 0, rotate=player[&quot;angle&quot;])
+
+
+def draw_hud():
+    &quot;&quot;&quot;進み具合・ベスト記録・挑戦回数・コインの枚数を表示する&quot;&quot;&quot;
+    pyxel.rect(0, 0, SCREEN_W, 3, 0)
+    pyxel.rect(0, 0, SCREEN_W * game[&quot;progress&quot;] // 100, 3, 11)
+    pyxel.text(4, 6, str(game[&quot;progress&quot;]) + &quot;%&quot;, 7)
+    pyxel.text(40, 6, &quot;BEST &quot; + str(game[&quot;best&quot;]) + &quot;%&quot;, 10)
+    pyxel.text(104, 6, &quot;TRY &quot; + str(game[&quot;attempt&quot;]), 7)
+    pyxel.text(160, 6, &quot;COIN &quot; + str(game[&quot;coins&quot;]), 10)
+
+
+def draw():
+    pyxel.cls(1)
+
+    if game[&quot;state&quot;] == &quot;title&quot;:
+        text_center(40, GAME_TITLE, 10)
+        pyxel.blt(SCREEN_W // 2 - 8, 56, 0, 0, 0, 16, 16, 0, rotate=pyxel.frame_count * 6)
+        if pyxel.frame_count // 15 % 2 == 0:
+            text_center(84, &quot;TAP or SPACE to START&quot;, 7)
+        text_center(100, &quot;Smartphone: please turn sideways&quot;, 6)
+        text_center(130, BGM_CREDIT, 13)
+        return
+
+    draw_course()
+    draw_hud()
+
+    if game[&quot;state&quot;] == &quot;gameover&quot;:
+        pyxel.rect(0, 60, SCREEN_W, 24, 0)
+        text_center(69, &quot;TAP to TRY AGAIN&quot;, 7)
+    elif game[&quot;state&quot;] == &quot;clear&quot;:
+        pyxel.rect(0, 44, SCREEN_W, 56, 0)
+        text_center(50, &quot;CLEAR!&quot;, 10)
+        text_center(64, &quot;COIN &quot; + str(game[&quot;coins&quot;]) + &quot;   TRY &quot; + str(game[&quot;attempt&quot;]), 7)
+        if game[&quot;wait&quot;] &gt; 30:
+            text_center(84, &quot;TAP to TITLE&quot;, 7)
+
+
+# ==================================================
+# スタート
+# ==================================================
+pyxel.init(SCREEN_W, SCREEN_H, title=GAME_TITLE, fps=FPS)
+pyxel.load(&quot;character.pyxres&quot;)  # キャラとコースを読み込む
+pyxel.sounds[63].pcm(BGM_FILE)  # 曲を63番のサウンドに読み込む（loadの後に書く）
+pyxel.channels[0].gain = 0.5  # 曲の音量
+pyxel.run(update, draw)
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
+        </details>
     </div>
 
     <script src="../js/script.js"></script>

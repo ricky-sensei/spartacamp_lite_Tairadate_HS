@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WindowsでPythonとPyxelを準備しよう</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+</head>
+<body for="html-export" data-header-base-path="../">
+<div id="pagetop"></div>
+<div class="crossnote markdown-preview">
+<h1 id="maintitle">WindowsでPythonとPyxelを準備しよう</h1>
+<p>自分のパソコンでコードを書いて、ゲームを動かせるようにしよう。最後に、<strong>黒い画面に黄色い丸</strong>が出て、<strong>ドット絵を描く画面</strong>も開けたら準備完了！</p>
+<p>この手順は Windows 11（Intel・AMD の64ビット版）向け。インターネットにつないで始めよう。学校のパソコンでインストールが制限されていたら、先生に相談してね。</p>
+<p><a href="#%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%82%88%E3%81%86">PythonとVS Codeが入っている人はバージョン確認へ</a> ／ <a href="#%E3%82%B2%E3%83%BC%E3%83%A0%E5%88%B6%E4%BD%9C%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E6%BA%96%E5%82%99%E3%81%99%E3%82%8B">day4〜6の教材をダウンロードする人はこちら</a></p>
+<h1 id="1-Pythonを入れよう">1　Pythonを入れよう</h1>
+<p>Pythonは、みんなが書いたプログラムを動かすためのソフトだよ。</p>
+<h2 id="Pythonのインストール">Pythonのインストール</h2>
+<ol>
+<li><a href="https://www.python.org/downloads/windows/">Python公式のWindowsダウンロードページ</a>で <strong>Python install manager</strong> を選ぶ。</li>
+<li>インストールマネージャーのページで <strong>MSIX</strong> ファイルをダウンロードする。ファイルを開き、「インストール」を押そう。</li>
+<li>インストールが終わったら、スタートメニューで「PowerShell」を検索して開く。</li>
+<li>次の1行を半角で入力して Enter キーを押そう。教材では Python 3.14 を使うよ。</li>
+</ol>
+<pre><code>py install 3.14
+</code></pre>
+<h2 id="バージョンを確認しよう">バージョンを確認しよう</h2>
+<p>PowerShell は、パソコンに命令を送る画面。行の先頭に出ている <code>PS</code> から <code>&gt;</code> までの部分は入力しなくていいよ。</p>
+<pre><code>py -3.14 --version
+</code></pre>
+<p><strong>Python 3.14.</strong> に続いて数字が出ればOK。最後の数字は違っていても大丈夫。3.14 が見つからないときは、上のインストール手順に戻ろう。</p>
+<h1 id="2-Pyxelを入れよう">2　Pyxelを入れよう</h1>
+<p>Pyxelは、Pythonで絵を描いたり、音を鳴らしたりするための道具。ドット絵を描く Pyxel Editor も一緒に入るよ。</p>
+<h2 id="教材と同じバージョンを入れる">教材と同じバージョンを入れる</h2>
+<p>同じPowerShellで、次の1行を実行しよう。ダウンロードが終わって、次の命令を入力できるようになるまで待ってね。</p>
+<pre><code>py -3.14 -m pip install pyxel==2.9.9
+</code></pre>
+<p>続けて、次の命令で確認しよう。</p>
+<pre><code>py -3.14 -m pyxel
+</code></pre>
+<p>最初の行に <strong>Pyxel 2.9.9</strong> と出て、その下に命令の一覧が出れば成功！ PowerShellは閉じていいよ。</p>
+<h1 id="3-VS-Codeで作業場所を作ろう">3　VS Codeで作業場所を作ろう</h1>
+<h2 id="VS-Codeと拡張機能を入れる">VS Codeと拡張機能を入れる</h2>
+<ol>
+<li><a href="https://code.visualstudio.com/Download">Visual Studio Codeの公式サイト</a>で Windows の <strong>User Installer（x64）</strong> をダウンロードする。</li>
+<li>ダウンロードしたファイルを開き、画面に沿ってインストールしたら、VS Codeを起動する。</li>
+<li><strong>Ctrl + Shift + X</strong> を押して拡張機能を開く。<code>Japanese Language Pack for Visual Studio Code</code> を検索し、Microsoft のものを「Install」で入れる。日本語への切り替えと再起動を求められたら、案内に従おう。</li>
+<li>もう一度 <strong>Ctrl + Shift + X</strong> を押す。<code>@id:ms-python.python</code> を検索して、Microsoft の <strong>Python</strong> をインストールする。</li>
+</ol>
+<h2 id="練習用フォルダを開く">練習用フォルダを開く</h2>
+<ol>
+<li><strong>Windowsキー + E</strong> でエクスプローラーを開く。「ドキュメント」に <code>pyxel_work</code> というフォルダを作る。</li>
+<li>VS Codeの「ファイル」→「フォルダーを開く」で <code>pyxel_work</code> を選ぶ。信頼するか聞かれたら、自分で作ったフォルダか確認して許可しよう。</li>
+<li>「ファイル」→「自動保存」にチェックを入れる。</li>
+<li>VS Codeの左側のエクスプローラーで「新しいファイル」を押し、<code>check.py</code> と入力して Enter キーを押す。</li>
+<li><strong>Ctrl + Shift + P</strong> を押して <code>Python: Select Interpreter</code> を検索する。「Python: インタープリターを選択」を開き、先ほど入れた <strong>Python 3.14</strong> を選ぼう。</li>
+</ol>
+<h1 id="4-動かしてみよう">4　動かしてみよう</h1>
+<h2 id="黄色い丸を表示する">黄色い丸を表示する</h2>
+<p>次のコードを VS Code の <strong>check.py</strong> に貼り付けよう。今はコードの意味が分からなくても大丈夫！</p>
+<pre><code class="language-python">import pyxel
+
+pyxel.init(160, 120, title=&quot;Pyxel OK&quot;)
+pyxel.cls(0)
+pyxel.circ(80, 60, 20, 10)
+pyxel.show()
+</code></pre>
+<p><strong>Ctrl + S</strong> で保存して、右上の ▶「Python ファイルを実行」を押そう。黒い画面の真ん中に黄色い丸が見えたら成功！ ゲーム画面をクリックして <strong>Esc</strong> で閉じよう。</p>
+<h2 id="Pyxel-Editorを開く">Pyxel Editorを開く</h2>
+<p>VS Codeの「ターミナル」→「新しいターミナル」を選ぼう。下に出る画面で、今いるフォルダの名前が <code>pyxel_work</code> になっていることを確認して、次の命令を実行するよ。</p>
+<pre><code>py -3.14 -m pyxel edit test.pyxres
+</code></pre>
+<p>色の一覧と絵を描くマス目が出たら、好きな色を選んで1点描いてみよう。<strong>Ctrl + S</strong> で保存し、ウィンドウを閉じる。左側に <code>test.pyxres</code> が増えていたら準備完了！</p>
+<p>day3の <code>pyxel edit character</code> は、このパソコンでは次のように入力してもOK。day3で使う絵は <code>character.pyxres</code> に保存しよう。</p>
+<pre><code>py -3.14 -m pyxel edit character.pyxres
+</code></pre>
+<p><strong><a href="../day1/day1_Python%E3%81%AE%E5%9F%BA%E7%A4%8E%E2%91%A0.html">day1 Pythonの基礎①に進む</a></strong></p>
+<p>day1では、同じ <code>pyxel_work</code> の中に <code>hello.py</code> を新しく作ろう。次に勉強するときは、VS Codeでこのフォルダを開けば続きから始められるよ。</p>
+<h1 id="5-day4から使うゲームの教材">5　day4から使うゲームの教材</h1>
+<h2 id="ゲーム制作のファイルを準備する">ゲーム制作のファイルを準備する</h2>
+<p>day1〜3の練習が終わったら、ゲームのプログラムと絵、音楽をまとめてダウンロードしよう。</p>
+<p><a href="pyxel_game.zip" download>day4〜6の教材をダウンロード（ZIP）</a></p>
+<ol>
+<li>ダウンロードした <code>pyxel_game.zip</code> を右クリックし、「すべて展開」を選ぶ。day3で描いた絵と混ざらないように、別のフォルダに展開しよう。</li>
+<li>VS Codeの「ファイル」→「フォルダーを開く」で、下のファイルが並んでいるフォルダを開こう。新しいフォルダでも Python 3.14 を選んでね。</li>
+<li>その日のファイルを開き、右上の ▶ で実行しよう。絵と音楽も使うので、フォルダの中身は一緒にしておこう。</li>
+</ol>
+<pre><code>pyxel_game/
+├── day4_start.py
+├── day5_start.py
+├── day6_start.py
+├── character.pyxres
+└── bgm/
+    └── sample_bgm.ogg
+</code></pre>
+<h1 id="うまくいかないとき">うまくいかないとき</h1>
+<h2 id="py-が認識されない・py-install-が動かない">py が認識されない・py install が動かない</h2>
+<p>インストール後にPowerShellを開き直そう。以前のPythonが入っていて <code>py install</code> で「can't open file」と出る場合は、Python install manager を入れたうえで <code>pymanager install 3.14</code> を試してね。</p>
+<h2 id="No-module-named-pyxel-と出る">No module named pyxel と出る</h2>
+<p>VS Codeのターミナルで <code>py -3.14 check.py</code> を試そう。丸が出たら、右上の ▶ が使うPythonを確認するよ。PowerShellで次の命令を実行して、表示された場所と同じPythonを「インタープリターを選択」で選ぼう。丸が出ずに同じエラーになる場合は、手順2をもう一度試そう。</p>
+<pre><code>py -3.14 -c &quot;import sys; print(sys.executable)&quot;
+</code></pre>
+<h2 id="ファイルが見つからない">ファイルが見つからない</h2>
+<p>VS Codeの「ファイル」→「フォルダーを開く」で、動かすファイルが入っているフォルダを開き直し、新しいターミナルを作ろう。day4以降はZIPを展開したか、<code>character.pyxres</code> と <code>bgm</code> が見えるかも確認しよう。</p>
+<p><a href="../index.html">教材のもくじに戻る</a></p>
+<div id="page-references" hidden>
+<a href="https://docs.python.org/ja/3/using/windows.html">WindowsでPythonを使う</a>
+<a href="https://code.visualstudio.com/docs/python/python-tutorial">VS CodeでPythonを使う</a>
+<a href="https://pypi.org/project/pyxel/2.9.9/">Pyxel 2.9.9</a>
+</div>
+</div>
+<script src="../js/script.js"></script>
+</body>
+</html>

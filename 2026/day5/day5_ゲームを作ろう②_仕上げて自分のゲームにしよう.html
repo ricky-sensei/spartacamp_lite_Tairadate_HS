@@ -218,8 +218,12 @@ else:
         45秒間ミスせずに走り切って、「CLEAR!」を目指そう。</p>
         <h1 id="自分のゲームにアレンジしよう">自分のゲームにアレンジしよう</h1>
         <p>ここからは、完成したゲームを <strong>自分だけの作品</strong> にアレンジする。
-        すべてを変える必要はない。次の4項目から、試したいものを選ぼう。</p>
+        すべてを変える必要はない。次の5項目から、試したいものを選ぼう。</p>
         <table>
+        <tr>
+        <td>キャラの動き</td>
+        <td>数字を変えて、走る速さやジャンプの高さ、回転を調整する</td>
+        </tr>
         <tr>
         <td>ゲームの名前</td>
         <td>タイトルを設定する1行を書き換える</td>
@@ -237,6 +241,22 @@ else:
         <td>pyxel editorのタイルマップエディタで、トゲや地面を並べかえる</td>
         </tr>
         </table>
+        <h2 id="数字を変えてキャラの動きをアレンジしよう">数字を変えてキャラの動きをアレンジしよう</h2>
+        <p>ファイルの27〜31行目あたりにある「ゲームの設定」を探そう。まずは <code>SPEED = 3</code> の <strong>右側の数字だけ</strong> を <code>4</code> に変えて、保存してからもう一度実行してみよう。最初のトゲが近づいてくる速さはどう変わった？</p>
+        <p>次は、気になる設定を1つ選んでみよう。ほかの数字は元に戻しておくと、どの設定が動きに影響したのかがわかりやすい。</p>
+        <table>
+        <thead><tr><th>変数</th><th>元の値</th><th>試す値</th><th>動きの変化</th></tr></thead>
+        <tbody>
+        <tr><td><code>SPEED</code></td><td>3</td><td><code>2</code> または <code>4</code></td><td>走る速さ。2ならゆっくり、4なら速く進む。</td></tr>
+        <tr><td><code>JUMP_POWER</code></td><td>11</td><td><code>13</code></td><td>ジャンプの強さ。より高く跳び、遠くまで届く。</td></tr>
+        <tr><td><code>GRAVITY</code></td><td>1</td><td><code>2</code></td><td>重力の強さ。早く落ち始め、低く短いジャンプになる。</td></tr>
+        <tr><td><code>MAX_FALL</code></td><td>10</td><td><code>5</code></td><td>落下速度の上限。最高点は同じでも、ゆっくり着地する。</td></tr>
+        <tr><td><code>SPIN</code></td><td>9</td><td><code>18</code> または <code>-9</code></td><td>空中での回転。18なら2倍の速さで回り、-9なら逆向きに回る。</td></tr>
+        </tbody>
+        </table>
+        <h3 id="速さとジャンプの距離">速く走ると、ジャンプも変わる？</h3>
+        <p>平らな地面で、ジャンプする直前から着地までに進む距離を比べてみよう。ほかの設定が元のままなら、<code>SPEED = 3</code> で63ピクセル、<code>SPEED = 4</code> で84ピクセル。<strong>跳ぶ高さは同じでも、着地する場所は変わる。</strong></p>
+        <p>トゲを越えたあと、次のトゲの手前で着地できるかな？　連続で並んだトゲを越えられなくなったら、ジャンプの強さやトゲの間隔も調整してみよう。</p>
         <h2 id="ゲームの名前を変えよう">ゲームの名前を変えよう</h2>
         <p>ファイル冒頭の <code>GAME_TITLE</code> を変更すると、タイトル画面とウィンドウ上部に表示される名前が変わる。</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>GAME_TITLE = &quot;RICKYMAN DASH&quot;  # ゲームの名前
@@ -268,7 +288,7 @@ BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
         <p>･･･学校のフィルタリングにかからないかなぁ。。。ｶﾞｸｶﾞｸ((((°Д °;))))ﾌﾞﾙﾌﾞﾙ</p>
         <ol>
             <li>曲のページで「ダウンロード」を開き、通常版の <strong>「ogg無料ダウンロード」</strong> を選ぶ。</li>
-            <li>保存した曲を再生して長さを確認する。今回のコースに収まる目安は <strong>1分8秒（68秒）以内</strong>。</li>
+            <li>保存した曲を再生して長さを確認する。見本の速さ（<code>SPEED = 3</code>）なら、曲の長さは <strong>1分8秒（68秒）以内</strong> が目安。</li>
             <li><code>day5_start.py</code> と同じ場所にある <code>bgm</code> フォルダに、ダウンロードした曲を移す。例えば、ファイル名を <code>stage.ogg</code> に変えたら、<code>BGM_FILE = "bgm/stage.ogg"</code> と書く。</li>
             <li><code>BGM_SEC</code> には曲の長さを秒数で入力する。例えば1分2秒なら <code>BGM_SEC = 62</code>。魔王魂の曲を使う場合、クレジットの記入例は <code>BGM_CREDIT = "BGM: MaouDamashii"</code>。</li>
         </ol>
@@ -279,7 +299,7 @@ BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
         <h3 id="注意作った人への感謝を忘れずに">注意：作った人への感謝を忘れずに</h3>
         <p>曲によっては、作者名の表示が必要な場合もある。使う前に利用条件を確認し、市販の曲や動画サイトの音源を無断で使わないこと。</p>
         <h3 id="注意長すぎる曲は使えない">注意：長すぎる曲は使えない</h3>
-        <p>コースの長さは約68秒分。それより長い曲を選ぶと、クリアする前にコースの端に着き、キャラが落下する。</p>
+        <p>走る速さを上げると、コースの端に着くのも早くなる。見本のコースでは <code>SPEED = 3</code> なら約68秒、<code>SPEED = 4</code> なら約51秒で端に着く。見本の45秒の曲はどちらでも使える。60秒の曲を使いたい場合は、速さを3に戻そう。</p>
         <h2 id="キャラを描きかえよう">キャラを描きかえよう</h2>
         <p>day3で使ったPyxel Editorで <code>character.pyxres</code> を開く。ターミナルでファイルのあるフォルダに移動し、次のコマンドを実行しよう。</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>pyxel edit character.pyxres
@@ -311,7 +331,7 @@ BGM_CREDIT = &quot;BGM: sample (made with Pyxel)&quot;  # 曲の作者の表示
         </table>
         <ul>
         <li>タイルマップエディタの1マスは8×8ピクセル。部品を1つ選ぶときは、<strong>2×2マス</strong> をまとめて選択する。</li>
-        <li>見本の45秒の曲で使うのはタイルマップ0と1。まずはスタート地点のあるタイルマップ0から編集してみよう。タイルマップ2は、より長い曲で使う。</li>
+        <li>見本の45秒の曲では、<code>SPEED = 3</code> ならタイルマップ0と1を走り、<code>SPEED = 4</code> ならタイルマップ2まで進む。まずはスタート地点のあるタイルマップ0から編集してみよう。</li>
         <li>変更したら、<strong>自分でプレイしてクリアできるか確認しよう。</strong> 特にトゲを連続で置いた場所は、ジャンプで飛び越えられるかがポイント。</li>
         <li>今のコードでは、コインやジャンプ台を置いても反応しない。day6では、これらの部品に機能を追加する方法を紹介する。</li>
         </ul>

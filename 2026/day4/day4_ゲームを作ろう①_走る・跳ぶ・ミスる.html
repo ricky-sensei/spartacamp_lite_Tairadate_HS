@@ -56,7 +56,7 @@
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>SPEED = 3  # キャラが1回のupdateで右に進む量
 JUMP_POWER = 11  # ジャンプの強さ
 GRAVITY = 1  # 1回のupdateで落ちる速さが増える量
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>ゲームの遊び心地を決める数字が、変数にまとめて入っているよ。名前が全部大文字になっているのは、「ゲームの途中で変えない数字ですよ」っていう目印。プログラマーの間のお約束みたいなものだね。</p>
         <h2 id="キャラとゲームの情報">キャラとゲームの情報</h2>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>player = {
@@ -70,7 +70,7 @@ game = {
     &quot;state&quot;: &quot;title&quot;,  # 今の画面（title / play / gameover）
     &quot;wait&quot;: 0,  # 画面が切り替わってから何回updateしたか
 }
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>day3で <code>character_info</code> っていう辞書を作って、キャラの座標を入れたよね。それと同じ使い方！
         <code>player</code> にはキャラの情報、<code>game</code> にはゲーム全体の情報が入っているよ。</p>
         <p><code>game[&quot;state&quot;]</code> には、今どの画面にいるかが文字で入っているよ。</p>
@@ -143,7 +143,7 @@ game = {
 # ↓↓↓ ここに書く（穴埋め①）↓↓↓
 
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <ul>
         <li><code>【day3 キャラを動かす】</code> みたいな部分は、何日目に勉強した何を使うかのヒント</li>
         <li><code>いま</code> は、穴が空いている今の動き</li>
@@ -163,7 +163,7 @@ game = {
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め①）↓↓↓
 player[&quot;x&quot;] = player[&quot;x&quot;] + SPEED
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p>実行して、スペースキーでスタートしてみよう。</p>
         <ul>
@@ -181,7 +181,7 @@ player[&quot;x&quot;] = player[&quot;x&quot;] + SPEED
 if player[&quot;on_ground&quot;] and tapped():
     player[&quot;speed_y&quot;] = -JUMP_POWER
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p>実行してスペースキーを押してみると……</p>
         <p><img class="img_big" src="img/day4_hole2_jump_big.gif" alt="スペースキーを押すと、キャラが上へ飛んでいって帰ってこない画面"></p>
@@ -193,14 +193,14 @@ if player[&quot;on_ground&quot;] and tapped():
         <p>毎回のupdateで、縦の速さ <code>player[&quot;speed_y&quot;]</code> に <code>GRAVITY</code>（1）を足していこう。</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>-11 → -10 → -9 → ・・・ → -1 → 0 → 1 → 2 → ・・・
 （上向きに速い）   （だんだんゆっくり）  （止まる）  （下向きに速くなる）
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>こんなふうに速さが変わっていって、山なりにジャンプできるようになるよ。</p>
         <details>
         <summary>答え</summary>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め③）↓↓↓
 player[&quot;speed_y&quot;] = player[&quot;speed_y&quot;] + GRAVITY
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p>実行してみよう。</p>
         <p><img class="img_big" src="img/day4_hole3_gravity_big.gif" alt="キャラが山なりにジャンプして、地面に着地する画面"></p>
@@ -218,7 +218,7 @@ player[&quot;speed_y&quot;] = player[&quot;speed_y&quot;] + GRAVITY
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code># ↓↓↓ ここに書く（穴埋め④）↓↓↓
 game[&quot;state&quot;] = &quot;gameover&quot;
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p>たった1行だけど、実行してみると</p>
         <p><img class="img_big" src="img/day4_hole4_gameover_big.gif" alt="壁に横からぶつかると、キャラが止まって「TAP to TRY AGAIN」が出る画面"></p>
@@ -243,7 +243,7 @@ game[&quot;state&quot;] = &quot;gameover&quot;
         <img class="img_small" src="img/hit_detection3_small.png" alt="aaa">
         <p>？の部分を求めるには</p>
         <pre data-role="codeBlock" data-info="" class="language-text"><code>？の２乗 ＝ ４の２乗 ＋ ３の２乗
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>なので、？は５。つまり、当たっとるやないかい！ってこと
         すごいぜ数学！！数学大好き！！！</p>
         <p>みんなが「なんだよこのクソゲー当たり判定ザルかよｗｗ金返せ！！」って言ってる裏では、プログラマーのいろんな工夫や努力があるわけです</p>
@@ -259,7 +259,7 @@ game[&quot;state&quot;] = &quot;gameover&quot;
         start_play()
 elif game[&quot;state&quot;] == &quot;play&quot;:
     update_play()
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>day2でやった <code>if</code> と <code>elif</code> だね。ここに、 <strong>今の画面が <code>&quot;gameover&quot;</code> のとき</strong> を <code>elif</code> で付け足そう。その中で、タップされたら <code>start_play()</code> を呼んでやり直すよ。タイトル画面のときとほぼ同じ形で書けるね。</p>
         <p>ただし、ひとつだけ注意。ミスした瞬間にスペースキーを連打していると、ゲームオーバー画面を見る前にやり直しになっちゃう。そこで、「ゲームオーバーになってから、updateを10回より多くした」（<code>game[&quot;wait&quot;] &gt; 10</code>）っていう条件も <code>and</code> でつなげておこう。1秒に30回updateしているから、だいたい0.3秒待つ感じだね。</p>
         <details>
@@ -269,7 +269,7 @@ elif game[&quot;state&quot;] == &quot;gameover&quot;:
     if game[&quot;wait&quot;] &gt; 10 and tapped():
         start_play()
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p>実行して、わざと壁にぶつかってからタップしてみよう。</p>
         <ul>
@@ -287,7 +287,7 @@ player[&quot;x&quot;] = PLAYER_SCREEN_X
 player[&quot;y&quot;] = START_Y
 player[&quot;speed_y&quot;] = 0
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p><code>&quot;on_ground&quot;</code> を <code>True</code> に戻す行は、すぐ下にもう書いてあるよ。</p>
         <p>実行してみよう。</p>
@@ -300,7 +300,7 @@ player[&quot;speed_y&quot;] = 0
         <p>いよいよラスト！<code>update_play()</code> の一番下にある穴埋め⑦だよ。</p>
         <p>すぐ上に、こんなリストが用意されているよね。</p>
         <pre data-role="codeBlock" data-info="python" class="language-python python"><code>body = [(x + 4, y + 8), (x + 11, y + 8), (x + 2, y + 15), (x + 13, y + 15), (x + 8, y + 12)]
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         <p>これは、キャラの体の5か所の座標を並べたもの。この5か所のどこか1つでもトゲに入っていたら、ミスにしたいわけだね。</p>
         <!-- TODO 画像（small）：16x16のキャラに、当たり判定の5か所を点で示した図 -->
         <p>「リストの中身を1つずつ取り出して、同じことをする」……day2でやった <code>for</code> の出番！
@@ -313,7 +313,7 @@ for px, py in body:
     if hit_spike(px, py):
         miss()
 # ↑↑↑ ここまで ↑↑↑
-</code></pre>
+</code><button class="copy-btn" onclick="copyCode(this)">copy</button></pre>
         </details>
         <p>実行してみよう。</p>
         <p><img class="img_big" src="img/day4_hole7_spike_big.gif" alt="トゲに当たるとゲームオーバーになり、タップでスタート地点からやり直せる画面"></p>
